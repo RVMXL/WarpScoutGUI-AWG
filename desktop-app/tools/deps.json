@@ -20,7 +20,7 @@
     "licenseFile": "desktop-app/pkg/WARPScoutGUI-win64/licenses/LICENSE-qrcode.txt"
   },
   "warpscout": {
-    "version": "0.17.0",
+    "version": "0.18.0",
     "source": "https://github.com/vernette/warpscout",
     "license": "MIT",
     "licenseFile": "desktop-app/pkg/WARPScoutGUI-win64/licenses/LICENSE-warpscout.txt",
@@ -49,23 +49,23 @@
     },
     "pkg/WARPScoutGUI-win64/bin/warpscout.exe": {
       "role": "warpscout-win64",
-      "sha256": "6fca02b77e67721348f97d779c29f4703e31c1684f40bb17536c86c9c7083689"
+      "sha256": "b10a61651d5845cb0c11844ae9a29fa95f31113ca7ea8199150158bcd7f556b3"
     },
     "pkg/WARPScoutGUI-linux64/bin/warpscout": {
       "role": "warpscout-linux64",
-      "sha256": "ee1da713ab5b170ce537bd8924e2052b732dc69647b620211a216f9105c69829"
+      "sha256": "caffb686865125367e282958c2a5a6f8066ca7b6d92c076736af214eb6156f59"
     },
     "pkg/WARPScoutGUI-linux-arm64/bin/warpscout": {
       "role": "warpscout-linux-arm64",
-      "sha256": "41a2aba582da53d660dbf50b2fdba139e55f93281abc497df47a932082096d20"
+      "sha256": "213e1615f7ad30fa133c766af50d7ed3a6dbd01d95f92059256c87b133a253d2"
     },
     "pkg/WARPScoutGUI-mac-arm64/bin/warpscout": {
       "role": "warpscout-mac-arm64",
-      "sha256": "3e7bacae0c3db1c29815d35330974534bdf74efe706941a896392ba5205ad655"
+      "sha256": "2d1a1aba9eb57d32e05099752691a69cd2eb930862be2cbaeabfd6fafba11b37"
     },
     "pkg/WARPScoutGUI-mac-x64/bin/warpscout": {
       "role": "warpscout-mac-x64",
-      "sha256": "9f3073886f64ccaae5bc4090023a1defb113038634b675e3cd0217cd6f77b3a6"
+      "sha256": "9e560bc904524eb3c8abb518b0d8de975a0ecc196bc7769a535f08f735cbd13b"
     },
     "resources/js/neutralino.js": {
       "role": "neutralino-client-js (commit 425c526c; аудит INFRA-C)",
@@ -77,7 +77,7 @@
     },
     "pkg/WARPScoutGUI-android/libwarpscout.so": {
       "role": "warpscout-android-arm64 (ядро APK; source: vernette/warpscout; аудит AND-2/INFRA-C; проверяется build-apk.sh и fetch-binaries)",
-      "sha256": "57e2012057a9d72ec8cf3213c66617c643c4a2a6dc1eaaf298e1876211557494"
+      "sha256": "e7333133d3fcf0ab7ae6c5290f25d27c4dd5509204aa74c2af78fd074ec15069"
     }
   }
 }

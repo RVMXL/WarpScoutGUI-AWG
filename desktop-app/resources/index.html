@@ -13,8 +13,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'self' ws://127.0.0.1:* ws://localhost:* http://127.0.0.1:* http://localhost:* https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>WARPSCOUT GUI</title>
-  <link rel="stylesheet" href="css/app.css?v=v2.8.4" />
-  <link rel="stylesheet" href="css/touch.css?v=v2.8.4" />
+  <link rel="stylesheet" href="css/app.css?v=v2.8.5" />
+  <link rel="stylesheet" href="css/touch.css?v=v2.8.5" />
   <link rel="icon" href="icons/favicon.png" />
 </head>
 <body>
@@ -66,7 +66,7 @@
         </div>
         <button class="sidebar__kbd" id="btnTheme" type="button" title="Переключить светлую/тёмную тему" aria-label="Переключить тему">☀ Светлая тема</button>
         <button class="sidebar__kbd" id="btnKbd" type="button" title="Горячие клавиши (?)" aria-label="Горячие клавиши">⌨ подсказки</button>
-        <div class="sidebar__ver">WARPSCOUT GUI v2.8.4 · warpscout v0.17.0</div>
+        <div class="sidebar__ver">WARPSCOUT GUI v2.8.5 · warpscout v0.18.0</div>
       </div>
     </aside>
 
@@ -210,6 +210,7 @@
               <div class="card__head"><h2>Обфускация AmneziaWG</h2></div>
               <p class="hint">Jc/Jmin/Jmax — общие с генератором конфигов: правка здесь или на вкладке «Конфиг» синхронно меняет оба. «Случайный junk» рандомизирует набор только на время прогона — конфиг не трогает.</p>
               <p class="hint">Тумблер и тайминги ниже — общие с «Конфиг → Версия»: при «3.1» скан, проверка и SOCKS идут с -p awg31 и таймингами 3.1 — ровно то, что уйдёт в конфиг. Нужен warpscout 0.17+, на старых версиях — обычный -p awg.</p>
+              <p class="hint">С warpscout 0.18 конфиг 3.1 по умолчанию включает padding 16-128 и random-trailers — CLI добавляет их сам при скане и при формировании конфига; GUI эти флаги не передаёт. Вернуть поведение старых версий можно только из консоли: -padding 0 -random-trailers=false.</p>
               <div class="field">
                 <span class="field__label">Поддельный первый пакет <code>-gen-i1</code></span>
                 <div class="seg seg--wrap" id="i1Seg" role="radiogroup" aria-label="Генерация I1">
@@ -685,8 +686,22 @@
             <p class="hint" data-i18n="off">Если <code>scan -p awg</code> ничего не находит ни с одним I1 — запустите подбор junk-набора. Остановить можно в любой момент, лучший набор сохранится в логе.</p>
             <div class="form-grid form-grid--2">
               <label class="field">
+                <span class="field__label">Источник I1</span>
+                <select id="fjI1Mode">
+                  <option value="gen" selected>Генератор (-gen-i1)</option>
+                  <option value="raw">Raw I1 (-i1)</option>
+                  <option value="none">Без I1 (-i1 none)</option>
+                </select>
+                <div class="hint">warpscout 0.18+ позволяет поиск junk с кастомным первым пакетом — готовый шаблон I1 или вовсе без него. По умолчанию — генератор.</div>
+              </label>
+              <label class="field" id="fjGenI1Field">
                 <span class="field__label">Профиль I1 <code>-gen-i1</code></span>
                 <select id="fjGenI1"><option value="quic">quic</option><option value="random" selected>random</option><option value="dns">dns</option><option value="sip">sip</option><option value="stun">stun</option></select>
+              </label>
+              <label class="field field--wide" id="fjI1RawField" hidden>
+                <span class="field__label">Шаблон I1 <code>-i1</code></span>
+                <textarea id="fjI1Raw" rows="3" placeholder="Шаблон: <b 0x…><r 23><b 0x…> — вставьте готовый пакет"></textarea>
+                <div class="hint">Формат как в конфиге AmneziaWG 1.5+: &lt;b 0x…&gt; — литеральные байты, &lt;r N&gt; — N случайных. Готовый пакет даёт, например, mini QUIC Generator (SagePtr).</div>
               </label>
               <label class="field">
                 <span class="field__label">Порог успеха <code>-threshold</code></span>
@@ -800,6 +815,26 @@
             </div>
           </div>
           <div class="card">
+            <div class="card__head"><h2>Гард сети</h2></div>
+            <p class="hint">Если скан не нашёл ни одного эндпоинта, программа коротким TCP-коннектом проверяет внешние цели и подсказывает: «диапазон пуст или фильтр жёсткий» или «сеть недоступна». Цели по умолчанию — DNS Яндекса и AliDNS: 1.1.1.1 и 8.8.8.8 сознательно не используются, они из РФ часто недоступны.</p>
+            <div class="form-grid">
+              <label class="field field--wide">
+                <span class="field__label"><input type="checkbox" id="setNetGuard" /> Проверять сеть, если скан вернул ноль рабочих эндпоинтов</span>
+              </label>
+              <label class="field field--wide">
+                <span class="field__label">Цели (ip:port через запятую)</span>
+                <input type="text" id="setNetGuardTargets" placeholder="77.88.8.8:443, 77.88.8.88:443, 77.88.8.7:443, 223.5.5.5:443" />
+              </label>
+              <div class="field field--wide">
+                <span class="field__label">Статус</span>
+                <div class="hint hint--pre" id="setNetGuardHint">Проверка не выполнялась</div>
+                <div class="row-buttons row-buttons--tight">
+                  <button class="btn btn--ghost btn--sm" id="btnNetGuardTest" type="button">Проверить сейчас</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
             <div class="card__head"><h2>Данные приложения</h2></div>
             <p class="hint">Настройки, пресеты и последние результаты хранятся локально в хранилище приложения. Резервная копия — один JSON-файл со всеми параметрами, пресетами и историей.</p>
             <div class="row-buttons">
@@ -814,7 +849,7 @@
             <div class="card__head"><h2>О приложении</h2></div>
             <p class="hint" data-i18n="off">
               WARPSCOUT GUI — графическая оболочка для консольной утилиты
-              <a href="https://github.com/vernette/warpscout" data-ext>warpscout</a> (v0.17.0, MIT).
+              <a href="https://github.com/vernette/warpscout" data-ext>warpscout</a> (v0.18.0, MIT).
               Ищет живые эндпоинты Cloudflare WARP из вашей сети, показывает узел и регион выхода и генерирует готовые конфиги WireGuard / AmneziaWG.<br/><br/>
               Дефолтная команда: <code>warpscout scan -p awg31 -P -gen-i1 quic -n 10 -exclude-node DME</code><br/><br/>
               Скан запускается локально, без серверов-посредников: туннели поднимаются с вашей машины.
@@ -934,23 +969,24 @@
   </datalist>
 
   <script src="js/neutralino.js"></script>
-  <script src="js/mock.js?v=v2.8.4"></script>
-  <script src="js/qrcode.js?v=v2.8.4"></script>
+  <script src="js/mock.js?v=v2.8.5"></script>
+  <script src="js/qrcode.js?v=v2.8.5"></script>
   <!-- ARCH-1 (v2.6.0): монолит app.js нарезан на модули — порядок загрузки строго по номеру -->
-  <script src="js/wsg/01-platform.js?v=v2.8.4"></script>
-  <script src="js/wsg/02-state.js?v=v2.8.4"></script>
-  <script src="js/wsg/03-i18n.js?v=v2.8.4"></script>
-  <script src="js/wsg/04-bridge.js?v=v2.8.4"></script>
-  <script src="js/wsg/05-scan-core.js?v=v2.8.4"></script>
-  <script src="js/wsg/06-results-scan.js?v=v2.8.4"></script>
-  <script src="js/wsg/07-config-presets.js?v=v2.8.4"></script>
-  <script src="js/wsg/08-live-qr.js?v=v2.8.4"></script>
-  <script src="js/wsg/09-state-io.js?v=v2.8.4"></script>
-  <script src="js/wsg/10-ui-panels.js?v=v2.8.4"></script>
-  <script src="js/wsg/11-conf-qc-account.js?v=v2.8.4"></script>
-  <script src="js/wsg/12-socks-tools-ui.js?v=v2.8.4"></script>
-  <script src="js/wsg/13-form-paths.js?v=v2.8.4"></script>
-  <script src="js/wsg/14-data-migrations.js?v=v2.8.4"></script>
-  <script src="js/wsg/15-init.js?v=v2.8.4"></script>
+  <script src="js/wsg/01-platform.js?v=v2.8.5"></script>
+  <script src="js/wsg/02-state.js?v=v2.8.5"></script>
+  <script src="js/wsg/03-i18n.js?v=v2.8.5"></script>
+  <script src="js/wsg/04-bridge.js?v=v2.8.5"></script>
+  <script src="js/wsg/05-scan-core.js?v=v2.8.5"></script>
+  <script src="js/wsg/06-results-scan.js?v=v2.8.5"></script>
+  <script src="js/wsg/07-config-presets.js?v=v2.8.5"></script>
+  <script src="js/wsg/08-live-qr.js?v=v2.8.5"></script>
+  <script src="js/wsg/09-state-io.js?v=v2.8.5"></script>
+  <script src="js/wsg/10-ui-panels.js?v=v2.8.5"></script>
+  <script src="js/wsg/11-conf-qc-account.js?v=v2.8.5"></script>
+  <script src="js/wsg/12-socks-tools-ui.js?v=v2.8.5"></script>
+  <script src="js/wsg/13-form-paths.js?v=v2.8.5"></script>
+  <script src="js/wsg/14-data-migrations.js?v=v2.8.5"></script>
+  <script src="js/wsg/15-init.js?v=v2.8.5"></script>
+  <script src="js/wsg/16-net-guard.js?v=v2.8.5"></script>
 </body>
 </html>

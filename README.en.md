@@ -25,7 +25,7 @@ Key properties of the current build:
 - **Android — minimum privileges**: the app's only permission is `INTERNET`. Data lives in the app's private directory; what actually gets copied out, to the shared `Download/WARPScoutGUI` folder via MediaStore, is the scan report, the account and finished configs (more below).
 - **Desktop — portable, no installation**: the unpacked archive is self-sufficient; `chmod +x` is granted natively via `fs.setPermissions` (Linux/macOS), commands are assembled through unified escaping points (`psQuote`/`cmdWinPath`).
 - **Modular architecture**: the interface logic is 15 modules in `resources/js/wsg/` (01-platform … 15-init), included by `index.html` strictly by number.
-- **The `warpscout` core v0.17.0** in all packages; the GUI does not change scanner behavior.
+- **The `warpscout` core v0.18.0** in all packages; the GUI does not change scanner behavior.
 - **Engineering scaffolding**: CI (GitHub Actions: static checks on every push + a full release pipeline on a tag), 168 unit tests of pure functions (node --test, zero dependencies), SBOM-lite (`tools/deps.json` + `verify-deps.py`), provenance of the vendored qrcode.js (js1.5.2), a single version source (`tools/gen-version.py`), a deterministic build of `resources.neu`, binaries distributed via Releases (`tools/fetch-binaries.py`).
 
 Version-by-version change history — in [`CHANGELOG.md`](CHANGELOG.en.md) and the release notes.
@@ -48,7 +48,7 @@ SHA-256 checksums of all artifacts are in the [release notes](https://github.com
 ```
 WARPScoutGUI[.exe]      — the GUI executable (Neutralino)
 resources.neu           — interface resources
-bin/warpscout[.exe]     — the warpscout core v0.17.0
+bin/warpscout[.exe]     — the warpscout core v0.18.0
 README.txt              — instructions for this platform (detailed)
 licenses/               — licenses of all components (4 files)
 ```
