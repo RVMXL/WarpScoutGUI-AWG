@@ -200,7 +200,11 @@
   /* Заблокированные = всё, что форма ставит сама. Значение — arity: 1 = value-флаг
      (его аргумент СЪЕДАЕТСЯ, чтобы «-p awg» не рождал вторую ошибку «awg — не флаг»),
      0 = булев. Вывод/отчёт (-o/-a/-json/-stream-json/-plain/-no-report) — тут же:
-     их выбирает GUI, иначе ломается разбор результатов. */
+     их выбирает GUI, иначе ломается разбор результатов.
+     v2.8.5 (warpscout 0.18): padding/random-trailers остаются заблокированными —
+     CLI сам ставит их для -p awg31 (padding 16-128 + random-trailers), а тайминги
+     из S.cfg.obf, которые форма передаёт в scan/check/socks, должны совпадать
+     во всех трёх командах; ручное выключение — только из консоли (см. scan.obf.11). */
   const EXTRA_ARGS_BLOCK = Object.assign(Object.create(null), {
     p: 1, proto: 1, target: 1, node: 1, country: 1, "exclude-node": 1, "exclude-country": 1,
     through: 1, "inner-proto": 1, "gen-i1": 1, "i1-sni": 1, i1: 1, jc: 1, jmin: 1, jmax: 1,
@@ -295,6 +299,23 @@
   function argPath(p) {
     if (IS_WIN) return '"' + cmdWinPath(p) + '"';
     return shQuote(p);
+  }
+
+  /* ── v2.8.5 (warpscout 0.18: find-junk -i1): аргумент raw-шаблона I1 ──
+     Формат <b 0x…>/<r N> содержит <>, > и пробелы — cmdWinPath их ВЫРЕЗАЕТ,
+     поэтому argPath для него не подходит. Кавычек и переносов в формате нет —
+     снимаем их вместе с межстрочными переносами (вставка из чужой заметки),
+     остальное оборачиваем: Windows — двойные кавычки (CreateProcess, <>
+     внутри безопасны), POSIX/Android-мост — shQuote (в одинарных кавычках
+     <> тоже безопасны). Валидность шаблона проверяет isI1RawPacket ДО вызова. */
+  function argRawI1(s) {
+    const v = String(s == null ? "" : s)
+      .replace(/[\r\n\t]+/g, " ")
+      .replace(/ {2,}/g, " ")
+      .replace(/"/g, "")
+      .trim();
+    if (IS_WIN) return '"' + v + '"';
+    return shQuote(v);
   }
 
   // Единый разбор «endpoint» (host:port). Возвращает { host, port } или null.

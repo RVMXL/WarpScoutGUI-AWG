@@ -92,8 +92,26 @@
     $("#foundCmdBadge").classList.add("hidden");
     let cmd;
     if (key === "fj") {
+      // v2.8.5 (warpscout 0.18): источник I1 — генератор (как раньше), raw-шаблон
+      // (-i1, например из mini QUIC Generator) или без I1 (-i1 none)
+      const mode = (($("#fjI1Mode") || {}).value || "gen");
+      let i1Args;
+      if (mode === "none") {
+        i1Args = "-i1 none";
+      } else if (mode === "raw") {
+        const raw = normI1Store($("#fjI1Raw").value);
+        if (!raw || !isI1RawPacket(raw)) {
+          toast(t("tools.36"), "err");
+          S.running[key] = false;
+          toolsUi(key);
+          return;
+        }
+        i1Args = "-i1 " + argRawI1(raw);
+      } else {
+        i1Args = "-gen-i1 " + $("#fjGenI1").value;
+      }
       cmd =
-        quoteExe() + " find-junk -gen-i1 " + $("#fjGenI1").value +
+        quoteExe() + " find-junk " + i1Args +
         " -threshold " + (+$("#fjThreshold").value || 95) +
         " -n " + (+$("#fjSample").value || 5) +
         " -jt " + (+$("#fjJt").value || 10) +
@@ -533,7 +551,7 @@
       '<div class="home-lang"><div class="lang-switch" role="group" data-i18n="off" aria-label="Язык / Language">' +
       '<button class="lang-switch__btn' + (LANG === "en" ? "" : " is-active") + '" type="button" data-lang="ru" aria-label="Русский">RU</button>' +
       '<button class="lang-switch__btn' + (LANG === "en" ? " is-active" : "") + '" type="button" data-lang="en" aria-label="English">EN</button>' +
-      '</div></div><div class="home-foot">WARPSCOUT GUI v' + (window.NL_APPVERSION || "2.5.2") + ' · warpscout v0.17.0<br>' + t("misc.08") + '</div></div>');
+      '</div></div><div class="home-foot">WARPSCOUT GUI v' + (window.NL_APPVERSION || "2.5.2") + ' · warpscout v0.18.0<br>' + t("misc.08") + '</div></div>');
     more.id = "tab-more";
     more.setAttribute("aria-label", t("misc.02"));
     main.insertBefore(home, main.firstChild);

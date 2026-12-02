@@ -735,6 +735,11 @@
       toast(torn ? tF("scan.process.12", { n: working, t: torn }) : tF("scan.process.11", { n: working }), "ok");
     } else {
       toast(torn ? tF("scan.process.16", { t: torn }) : t("scan.process.13"), "err");
+      // v2.8.5 (гард сети, 16-net-guard): CLI завершился сам, рабочих нет —
+      // короткий TCP-чек внешних целей отличит «диапазон пуст / жёсткий фильтр»
+      // от «сеть недоступна»; тост + строка в логе (не блокирует интерфейс).
+      // В цепочке автоподбора I1 — только на финальной попытке (chainContinues).
+      if (exitCode === 0 && !chainContinues && typeof netGuardRun === "function") netGuardRun();
     }
     return { working: working, torn: torn };
   }

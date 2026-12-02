@@ -276,6 +276,18 @@
     $("#btnFsRun").addEventListener("click", () => runTool("fs"));
     $("#btnFsStop").addEventListener("click", () => { killProc(S.procIds.fs); });
     $("#btnApplyFound").addEventListener("click", applyFoundCmd);
+    // v2.8.5 (warpscout 0.18): источник I1 в find-junk — видимость профиля и поля raw
+    const fjI1Mode = $("#fjI1Mode");
+    if (fjI1Mode) {
+      const syncFjI1 = () => {
+        const genField = $("#fjGenI1Field");
+        if (genField) genField.hidden = fjI1Mode.value !== "gen";
+        const rawField = $("#fjI1RawField");
+        if (rawField) rawField.hidden = fjI1Mode.value !== "raw";
+      };
+      fjI1Mode.addEventListener("change", syncFjI1);
+      syncFjI1();
+    }
 
     // настройки
     $("#btnBrowseWs").addEventListener("click", browseWsPath);
@@ -529,8 +541,9 @@
     adoptAccountFromPlaces().catch(() => {}); // v2.1.0: автоподхват готового аккаунта
     renderDataFolder().catch(() => {}); // v2.3.0: статус «всё в одной папке»
     renderConf();
+    bindNetGuardUI(); // v2.8.5: гард сети (16-net-guard) — чекбокс/цели/кнопка в Настройках
     if (IS_MOCK) {
-      S.wsVersion = "0.17.0"; // демо: считаем warpscout найденным
+      S.wsVersion = "0.18.0"; // демо: считаем warpscout найденным
       renderStatusWs();
       checkWsUpdate(); // v2.7.3: демо-подсказка о новой версии warpscout (условные данные)
       checkGuiUpdate(); // v2.8.0 (F2): демо-банер новой версии GUI (условные данные)
@@ -572,12 +585,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncSidebarVer);
   else syncSidebarVer();
 
-  // v2.4.6: + валидаторы/санитайзеры (аудит-тесты и диагностика)
-  // v2.8.0: + поток/автоподбор/банер GUI/mihomo-json (streamParseLine, streamEpToRow,
-  //   streamDoneToResults, autoI1Candidates, bestBySpeedOf, pickRunBest, wsSupports,
-  //   wsSupportsStream, guiParseTag, guiUpdFor, buildMihomoJson, finalizeScanResults)
-  // v2.8.1: + качество строки «лучшего» (rowLossVal, betterEpRow — потери важнее пинга)
-  window.__WSGUI = { S, syncStateFromInputs, syncInputsFromState, syncCfgFromInputs, syncCfgInputsFromState, runScan: () => runScan().catch((e) => console.error("runScan:", e)), buildScanCmd, buildScanArgs, parseExtraArgs, argPath, buildCheckCmd, buildI1Cmd, parseI1Output, finishI1, i1FromScan, checkWarpscout, bindProcEvents, restoreState, computePaths, buildConf, buildClashYaml, buildMihomoJson, buildWireSockConf, saveConf, parseReport, switchTab, parseConfText, applyImportedConf, applyImportedState, applyImportedPresets, applyFoundCmd, parseEndpoint, splitEpPort, safeVal, enumOf, clampInt, sanitizeScan, sanitizeCfg, sanitizeHistoryItem, sanitizeQcItem, sanitizePresets, csvSafe, isWgKey, validateAccountJson, normWinPath, isSameWinPath, isWinPathInside, migrateData, migrateAndroidLegacyData, confExportReady, defaultCfg, flushSave, histBestPing, openCompare, renderCmpBody, toggleCmp, fillCmpSelectors, exportTrendCsv, importAccount, registerHintFor, renderDataFolder, detectUdfJunction, repairUdfJunction, migrateLegacyData, applyDataRoot, exeDirName, exeFileName, resolveWarpscoutPath, wsCandidates, wsFileExists, wsDiagText, openWsFolder, updateWsFullPath, qrPagesFor, qrB64url, showConfQr, renderQrPage, endpointGroups, renderNodeFilterBadge, applyScanLock, setScanParamsLocked, normI1Store, isI1RawPacket, PRESETS, wsSupports31, scanProtoOf, awg31Args, wsParseTag, wsUpdFor, checkWsUpdate, renderWsUpd, wsSupports, wsSupportsStream, streamParseLine, streamEpToRow, streamDoneToResults, streamNum, autoI1Candidates, bestBySpeedOf, pickRunBest, rowLossVal, betterEpRow, finalizeScanResults, finishScanStream, guiParseTag, guiUpdFor, checkGuiUpdate, renderGuiUpd, loadHistory, retryHistory };
 
   if (HAS_NL) {
     window.addEventListener("load", () => {

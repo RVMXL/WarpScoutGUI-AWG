@@ -338,7 +338,7 @@
         }
       }
       if (IS_MOCK) {
-        S.wsVersion = "0.17.0";
+        S.wsVersion = "0.18.0";
         ok = true;
       } else if (fileThere) {
         let proc = null;
@@ -464,7 +464,7 @@
     }
     if (IS_MOCK) { // демо: показываем вид подсказки на заведомо свежем «релизе» (данные условные)
       S.wsUpdCur = S.wsVersion;
-      S.wsUpdLatest = wsUpdFor(S.wsVersion, "v0.17.1");
+      S.wsUpdLatest = wsUpdFor(S.wsVersion, "v0.18.1");
       renderWsUpd();
       return;
     }
