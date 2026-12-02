@@ -1,6 +1,6 @@
 ════════════════════════════════════════════════════════════
  WARPSCOUT GUI v2.8.5 — WINDOWS (x86_64)
- Графическая оболочка для warpscout v0.16.0 (github.com/vernette/warpscout)
+ Графическая оболочка для warpscout v0.18.0 (github.com/vernette/warpscout)
 ════════════════════════════════════════════════════════════
 
  ЧТО ЭТО
@@ -8,7 +8,7 @@
  эндпоинты Cloudflare WARP из вашей сети, показывает узел и регион
  выхода и генерирует готовые конфиги WireGuard / AmneziaWG
  (версии 1.5 / 2.0 / 3.1).
- Статус выпуска: 2.8.4 — полноценный релиз, кроссплатформенный выпуск
+ Статус выпуска: 2.8.5 — полноценный релиз, кроссплатформенный выпуск
  на единой кодовой базе (Windows, Linux x64/arm64, macOS Intel/
  Apple Silicon, Android); функциональность 2.4.6 сохранена.
  Windows-логика не менялась — см. ниже «СТАТУС ВЕРИФИКАЦИИ».
@@ -450,7 +450,7 @@
  ФАЙЛЫ
  WARPScoutGUI.exe  — приложение (WebView2, встроен в Windows 10/11)
  resources.neu     — ресурсы интерфейса (нужен, лежит рядом)
- bin\warpscout.exe — сама утилита warpscout v0.16.0 (MIT)
+ bin\warpscout.exe — сама утилита warpscout v0.18.0 (MIT)
  licenses\                — папка лицензий:
    LICENSE-AWG.txt          — лицензия самой программы (Apache-2.0)
    LICENSE-warpscout.txt    — лицензия warpscout
@@ -482,7 +482,7 @@
 
  ЛИЦЕНЗИИ СТОРОННИХ КОМПОНЕНТОВ
  В состав входят сторонние компоненты, каждый под лицензией MIT:
- - bin\warpscout.exe — warpscout v0.16.0
+ - bin\warpscout.exe — warpscout v0.18.0
    (github.com/vernette/warpscout) — текст: licenses\LICENSE-warpscout.txt;
  - WARPScoutGUI.exe и resources/js/neutralino.js — Neutralino
    core и client v6.10.0 (github.com/neutralinojs/neutralinojs) —
@@ -496,7 +496,7 @@
  (github.com/amnezia-vpn/amneziawg-go, MIT), который в свою очередь
  основан на wireguard-go (copyright © Jason A. Donenfeld, MIT).
 
- СТАТУС ВЕРИФИКАЦИИ (2.8.4)
+ СТАТУС ВЕРИФИКАЦИИ (2.8.5)
  - Windows-логика не менялась с релиза 2.4.6: платформенный слой
    только добавляет ветки Linux/macOS/Android (по строке NL_OS).
  - Выполнено: статический аудит кода и пакетов (методика аудита

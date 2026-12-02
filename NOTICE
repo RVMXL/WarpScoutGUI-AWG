@@ -9,7 +9,7 @@ Third-party components distributed with the built application
 (each under the MIT License; full texts are included in every
 release archive):
 
-  * warpscout v0.16.0
+  * warpscout v0.18.0
     https://github.com/vernette/warpscout  (c) Nikita S.
   * Neutralino core and client, v6.10.0
     https://github.com/neutralinojs/neutralinojs

@@ -1,6 +1,6 @@
 ════════════════════════════════════════════════════════════
  WARPSCOUT GUI v2.8.5 — macOS (Apple Silicon / Intel)
- Графическая оболочка для warpscout v0.16.0 (github.com/vernette/warpscout)
+ Графическая оболочка для warpscout v0.18.0 (github.com/vernette/warpscout)
 ════════════════════════════════════════════════════════════
 
  ЧТО ЭТО
@@ -12,7 +12,7 @@
  (M1/M2/M3/M4 и новее) и WARPScoutGUI-2.5.1-mac-x64.zip для
  Intel-маков. Какая у вас: меню  → «Об этом Mac», или в
  Терминале uname -m (arm64 — Apple Silicon, x86_64 — Intel).
- Статус выпуска: 2.8.4 — полноценный релиз, кроссплатформенный выпуск
+ Статус выпуска: 2.8.5 — полноценный релиз, кроссплатформенный выпуск
  на единой кодовой базе (Windows, Linux x64/arm64, macOS Intel/
  Apple Silicon, Android). Стабильный Windows-релиз:
  WARPScoutGUI-2.4.6-win64.zip. Все исправления аудита v2.4.6
@@ -21,7 +21,7 @@
  СОСТАВ АРХИВА
  WARPScoutGUI            — исполняемый файл GUI (Neutralino, arm64/x64)
  resources.neu           — ресурсы интерфейса (читаются из папки программы)
- bin/warpscout           — ядро warpscout v0.16.0 (darwin_arm64/darwin_amd64)
+ bin/warpscout           — ядро warpscout v0.18.0 (darwin_arm64/darwin_amd64)
  README.txt              — этот файл
  licenses/               — папка лицензий:
    LICENSE-AWG.txt         — лицензия GUI (AWG)
@@ -115,7 +115,7 @@
  1. Нажмите «🔓 Разрешить запуск (chmod +x)» на вкладке «Аккаунт» —
     приложение само выполнит chmod +x для найденного файла.
  2. Убедитесь, что quarantine снята: xattr -cr . из папки программы.
- 3. «🔎 Проверить warpscout» должен показать: warpscout готов: 0.16.0.
+ 3. «🔎 Проверить warpscout» должен показать: warpscout готов: 0.18.0.
  4. Дополнительная диагностика: в Терминале из папки программы
       ./bin/warpscout version
     Если файл на месте и исполняемый, а код -1 повторяется —
@@ -142,7 +142,7 @@
  - Neutralinojs: MIT — licenses/LICENSE-neutralino.txt.
  - qrcode: licenses/LICENSE-qrcode.txt.
 
- СТАТУС ВЕРИФИКАЦИИ (2.8.4)
+ СТАТУС ВЕРИФИКАЦИИ (2.8.5)
  - Выполнено: статический аудит кода и пакетов (методика аудита
    2.4.6); регрессионные E2E платформенного слоя на живом
    Linux-рантайме (регистрация аккаунта через Cloudflare API,
@@ -155,4 +155,4 @@
  - О найденных проблемах сообщайте в Issues:
    github.com/RVMXL/WarpScoutGUI-AWG/issues
 
- WARPSCOUT GUI v2.8.5 · warpscout v0.16.0
+ WARPSCOUT GUI v2.8.5 · warpscout v0.18.0
