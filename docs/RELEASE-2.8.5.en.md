@@ -66,9 +66,3 @@ the account, history and backups are fully compatible with 2.8.4 and earlier.
 - check-i18n: OK (new dictionary keys: scan.obf.16, tools.30–38, ng.00–10d).
 
 - gen-version --check: OK 2.8.5; verify-deps: OK (the warpscout pin is 0.18.0).
-
-## Release status
-
-This release is a full release (prerelease=false, make_latest=true):
-releases/latest returns 2.8.5 — the "⬆ WarpScoutGUI 2.8.5" banner will trigger
-for users of 2.7.3/2.8.x.
