@@ -64,9 +64,3 @@ WarpScoutGUI 2.8.5 — два пункта: ядро warpscout в комплек
 - check-i18n: OK (новые ключи словаря: scan.obf.16, tools.30–38, ng.00–10d).
 
 - gen-version --check: OK 2.8.5; verify-deps: OK (пин warpscout 0.18.0).
-
-## Статус выпуска
-
-Этот выпуск — полноценный релиз (prerelease=false, make_latest=true):
-releases/latest возвращает 2.8.5 — банер «⬆ WarpScoutGUI 2.8.5» сработает у
-пользователей 2.7.3/2.8.x.
