@@ -90,7 +90,7 @@ The `bin/warpscout` core is static and requires no extra libraries. An error lik
 
 ### macOS (Apple Silicon / Intel)
 
-1. Download the zip for your architecture (in Terminal `uname -m`: `arm64` → mac-arm64, `x86_64` → mac-x64; or the  menu → "About This Mac").
+1. Download the zip for your architecture (in Terminal `uname -m`: `arm64` → mac-arm64, `x86_64` → mac-x64; or the  menu → "About This Mac"). 
 2. Unpack the archive as a whole (for example, into `~/WARPScoutGUI`); the structure `WARPScoutGUI`, `resources.neu`, `bin/` must be preserved.
 3. Remove the "downloaded from the internet" (quarantine) mark — macOS puts it on files from the network and may call the app "damaged". In Terminal, from the program folder:
    ```bash
@@ -242,8 +242,18 @@ The distributable archives include third-party components; all of them are under
 | **Neutralino** — the core (`WARPScoutGUI[.exe]`) and the client (`neutralino.js` v6.10.0 inside `resources.neu`) | [neutralinojs/neutralinojs](https://github.com/neutralinojs/neutralinojs) | MIT © Neutralinojs and contributors | `LICENSE-neutralino.txt` (including the licenses of the C++ libraries built into the core: asio, websocketpp, mbedTLS, nlohmann/json, webview, etc.) |
 | **QR Code Generator for JavaScript** (`resources/js/qrcode.js`) | [kazuhikoarase/qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (© 2009 Kazuhiko Arase) | MIT | `LICENSE-qrcode.txt` |
 
-- The **AmneziaWG** protocol inside warpscout is implemented on top of [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) (MIT), which in turn is based on [wireguard-go](https://github.com/WireGuard/wireguard-go) (© Jason A. Donenfeld, MIT).
+- The **AmneziaWG** protocol inside warpscout is implemented on top of [amneziawg-go](https://github.com/amneziawg-go) (MIT), which in turn is based on [wireguard-go](https://github.com/WireGuard/wireguard-go) (© Jason A. Donenfeld, MIT).
 - The words "QR Code" are a registered trademark of **DENSO WAVE INCORPORATED**.
 - **This repository is not a fork**: it is an independent project (a Neutralino.js GUI) written from scratch around the CLI utility; there is no shared commit history with upstream.
 - The apps are distributed without Apple/Microsoft signing certificates, so SmartScreen and Gatekeeper may warn at first launch (see the installation sections above) — this is expected behavior for portable builds.
 - Not affiliated with Cloudflare, Amnezia or DENSO WAVE. WARP is a trademark of Cloudflare, Inc.
+
+## Support / Donations
+
+If you find this project useful, you can support its development:
+
+* **USDT (TRC-20):** `TCq2uVAyJXj8nhA9vZuE1PPMCVq7zVKUo6`
+* **TON / USDT (TON):** `UQCgJWZwDLIZ9DTHslrPIFtrx1grTxR1I9Hm1hlnnlVtkTnG`
+* **Monero (XMR):** `47bFVBzXMreKg4TFyFWrS6DPGG762dDnb23a2brw7pXxAHztfBBh1EKjTbCNDmUe4i6TsiLjBVB46b9NYZhJ4hL8QhP5oRy`
+* **Bitcoin (BTC):** `bc1qax6cc08q5p0l944de4kapnangzw69nuzd9f53e`
+* **Ethereum (ETH):** `0x72f0d50a7b88cc10D48015135215A2b1BD81AD0E`
