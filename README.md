@@ -246,9 +246,9 @@ node --test desktop-app/tests/*.test.js
 - Приложения распространяются без подписных сертификатов Apple/Microsoft, поэтому SmartScreen и Gatekeeper могут предупреждать при первом запуске (см. разделы установки выше) — это ожидаемое поведение для portable-сборок.
 - Не аффилировано с Cloudflare, Amnezia и DENSO WAVE. WARP — товарный знак Cloudflare, Inc.
 
-## Support / Донаты
+## Поддержка
 
-Если проект оказался полезным, вы можете поддержать разработку:
+Если проект оказался полезным, вы можете поддержать автора:
 
 * **USDT (TRC-20):** `TCq2uVAyJXj8nhA9vZuE1PPMCVq7zVKUo6`
 * **TON / USDT (TON):** `UQCgJWZwDLIZ9DTHslrPIFtrx1grTxR1I9Hm1hlnnlVtkTnG`
