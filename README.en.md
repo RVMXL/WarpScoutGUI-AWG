@@ -248,9 +248,9 @@ The distributable archives include third-party components; all of them are under
 - The apps are distributed without Apple/Microsoft signing certificates, so SmartScreen and Gatekeeper may warn at first launch (see the installation sections above) — this is expected behavior for portable builds.
 - Not affiliated with Cloudflare, Amnezia or DENSO WAVE. WARP is a trademark of Cloudflare, Inc.
 
-## Support / Donations
+## Support
 
-If you find this project useful, you can support its development:
+If you find this project useful, you can support the developer:
 
 * **USDT (TRC-20):** `TCq2uVAyJXj8nhA9vZuE1PPMCVq7zVKUo6`
 * **TON / USDT (TON):** `UQCgJWZwDLIZ9DTHslrPIFtrx1grTxR1I9Hm1hlnnlVtkTnG`
