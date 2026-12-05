@@ -90,7 +90,7 @@ The `bin/warpscout` core is static and requires no extra libraries. An error lik
 
 ### macOS (Apple Silicon / Intel)
 
-1. Download the zip for your architecture (in Terminal `uname -m`: `arm64` → mac-arm64, `x86_64` → mac-x64; or the  menu → "About This Mac"). 
+1. Download the zip for your architecture (in Terminal `uname -m`: `arm64` → mac-arm64, `x86_64` → mac-x64; or the  menu → "About This Mac").
 2. Unpack the archive as a whole (for example, into `~/WARPScoutGUI`); the structure `WARPScoutGUI`, `resources.neu`, `bin/` must be preserved.
 3. Remove the "downloaded from the internet" (quarantine) mark — macOS puts it on files from the network and may call the app "damaged". In Terminal, from the program folder:
    ```bash
