@@ -1,6 +1,6 @@
 # WarpScoutGUI 2.9.1 — update links, net guard behind whitelists, AmneziaWG Docs conformance
 
-English | Русский: [RELEASE-2.9.1.md](RELEASE-2.9.1.md)
+English | [Русский](RELEASE-2.9.1.md)
 
 WarpScoutGUI 2.9.1 is a targeted patch driven by user feedback: update
 notification links are split (warpscout → the warpscout release, GUI → the GUI
