@@ -6,10 +6,16 @@
    (ConnectAsync/TcpClient, /dev/tcp) к нескольким внешним целям; итог —
    тост + строка в логе скана. Скан это НЕ блокирует: проверка запускается
    ПОСЛЕ финализации пустого результата (fire-and-forget).
-   Цели по умолчанию (запрос пользователя 2.8.5): НЕ 1.1.1.1 / 8.8.8.8 /
-   9.9.9.9 — они из РФ часто недоступны (блокировки/троттлинг) и дали бы
-   ложное «сеть умерла». Берём DNS Яндекса (77.88.8.8 / .88 / .7) и AliDNS
-   (223.5.5.5) — стабильно доступны из РФ; список редактируемый (Настройки).
+   Цели по умолчанию: НЕ 1.1.1.1 / 8.8.8.8 / 9.9.9.9 — они из РФ часто
+   недоступны (блокировки/троттлинг) и дали бы ложное «сеть умерла».
+   v2.9.1 — двухуровневый набор (проверен на «белых списках» ТСПУ):
+   ya.ru и mail.ru по TCP 443 — сайты из белых списков РФ, отвечают даже
+   в режиме жёсткой фильтрации; DNS Яндекса (77.88.8.8) и AliDNS (223.5.5.5)
+   по TCP 53 — проверка транзита к резолверам. Итог различает «сети нет
+   вообще» (0 ответов), «фильтрация произвольного TCP» (частичный ответ)
+   и «всё живо» (все цели). Раньше резолверы пинговались по 443 — из зоны
+   белых списков они молчали, и гард давал «ничего не ответило» даже на
+   рабочем интернете. Список редактируемый (Настройки).
    Канал: warpscout команды TCP-ping не имеет, поэтому собственный чек:
    Windows — powershell -EncodedCommand (TcpClient; base64 UTF-16LE снимает
    все проблемы кавычек/метасимволов), Linux/macOS — bash /dev/tcp.
@@ -18,10 +24,15 @@
 "use strict";
 
   const NG_KEY = "wsg.netGuard.v1";
-  const NG_DEFAULT_TARGETS = "77.88.8.8:443,77.88.8.88:443,77.88.8.7:443,223.5.5.5:443";
+  // v2.9.1: ya.ru/mail.ru (TCP 443) — якоря из белых списков РФ; 77.88.8.8/223.5.5.5
+  // по TCP 53 — проверка транзита к резолверам (по 443 из «белых списков» они молчат)
+  const NG_DEFAULT_TARGETS = "ya.ru:443,mail.ru:443,77.88.8.8:53,223.5.5.5:53";
+  /* дефолт v2.8.5 — по нему тихо мигрируем списки, которые пользователь не менял */
+  const NG_DEFAULTS_V1 = "77.88.8.8:443,77.88.8.88:443,77.88.8.7:443,223.5.5.5:443";
   const NG_MAX_TARGETS = 8;      // больше — нет смысла, чек растёт по времени
   const NG_TCP_TIMEOUT_MS = 2500; // на цель; чек целиком — до ~10-12 с при 4-8 целях
   const NG_PS_TAIL_MS = 6000;    // запас EncodedCommand-скрипта сверх суммы целей
+  const NG_EXEC_TIMEOUT_MS = NG_TCP_TIMEOUT_MS * NG_MAX_TARGETS + NG_PS_TAIL_MS; // v2.9.1: watchdog execCommand
 
   const S_ng = { on: true, targets: NG_DEFAULT_TARGETS, running: false, lastTs: 0, lastText: "" };
 
@@ -30,7 +41,10 @@
       const j = JSON.parse(localStorage.getItem(NG_KEY) || "null");
       if (j && typeof j === "object") {
         S_ng.on = j.on !== false;
-        if (typeof j.targets === "string" && j.targets.trim()) S_ng.targets = j.targets.trim();
+        if (typeof j.targets === "string" && j.targets.trim()) {
+          // v2.9.1: старый дефолт (не изменённый пользователем) тихо переезжает на новый
+          S_ng.targets = netGuardMaybeMigrateTargets(j.targets) || j.targets.trim();
+        }
         if (j.lastTs) { S_ng.lastTs = j.lastTs; S_ng.lastText = String(j.lastText || ""); }
       }
     } catch (e) {}
@@ -58,6 +72,18 @@
       out.push({ text: raw, host: ep.host, port: ep.port });
     }
     return out;
+  }
+
+  /* v2.9.1: чистая — смена дефолтных целей. Если пользователь не менял список
+     (хранится дефолт v2.8.5 в сыром или нормализованном виде), возвращаем новый
+     дефолт; кастомные списки не трогаем. Пустое → исходное. */
+  function netGuardMaybeMigrateTargets(stored) {
+    const s = String(stored == null ? "" : stored).trim();
+    if (!s) return s;
+    if (s === NG_DEFAULTS_V1) return NG_DEFAULT_TARGETS;
+    const norm = netGuardParseTargets(s).map((x) => x.text).join(",");
+    const oldNorm = netGuardParseTargets(NG_DEFAULTS_V1).map((x) => x.text).join(",");
+    return norm && norm === oldNorm ? NG_DEFAULT_TARGETS : s;
   }
 
   /* чистая: stdout чекера → { m, ok, rows:[{t,up}] }. Строки «цель \t ok|fail»;
@@ -126,15 +152,16 @@
       return "powershell -NoProfile -NonInteractive -EncodedCommand " + utf16leB64(netGuardPsScript(targets));
     }
     // POSIX: nc -z -w 3 (BSD nc встроен в macOS, openbsd-nc обычен на Linux),
-    // fallback — timeout 3 + bash /dev/tcp (coreutils). Голый /dev/tcp БЕЗ
-    // таймаута не используем: на тихо дропающем хосте connect виснет системные
-    // ~2 мин и чек «застревает» (проверено на TEST-NET адресе).
+    // затем fallback — timeout 3 + bash /dev/tcp (coreutils). v2.9.1: попытки
+    // выстроены ЦЕПОЧКОЙ (а не if/elif): nc без поддержки -z (busybox) больше
+    // не глушит fallback. Голый /dev/tcp БЕЗ таймаута не используем: на тихо
+    // дропающем хосте connect виснет системные ~2 мин и чек «застревает»
+    // (проверено на TEST-NET адресе).
     const script = [
       "for t in " + targets.map((x) => shQuote(x.text)).join(" ") + "; do",
       "h=${t%:*}; p=${t##*:}; ok=0",
-      "if command -v nc >/dev/null 2>&1; then nc -z -w 3 \"$h\" \"$p\" 2>/dev/null && ok=1",
-      "elif command -v timeout >/dev/null 2>&1; then timeout 3 bash -c \"exec 3<>\\\"/dev/tcp/$h/$p\\\"\" 2>/dev/null && ok=1",
-      "fi",
+      "if command -v nc >/dev/null 2>&1 && nc -z -w 3 \"$h\" \"$p\" 2>/dev/null; then ok=1; fi",
+      "if [ \"$ok\" = 0 ] && command -v timeout >/dev/null 2>&1; then timeout 3 bash -c \"exec 3<>\\\"/dev/tcp/$h/$p\\\"\" 2>/dev/null && ok=1; fi",
       "if [ \"$ok\" = 1 ]; then printf '%s\\tok\\n' \"$t\"; else printf '%s\\tfail\\n' \"$t\"; fi",
       "done",
     ].join("\n");
@@ -158,7 +185,12 @@
     try {
       let out = "";
       try {
-        const res = await os().execCommand(netGuardBuildCmd(targets));
+        // v2.9.1: watchdog — зависший чек (тихий хост, nc без таймаута и т.п.)
+        // больше не оставляет S_ng.running=true навсегда
+        const res = await Promise.race([
+          os().execCommand(netGuardBuildCmd(targets)),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("exec timeout")), NG_EXEC_TIMEOUT_MS)),
+        ]);
         out = (res && (res.stdout != null ? res.stdout : res.output)) || "";
       } catch (e) {
         throw new Error("exec: " + (e && e.message ? e.message : "failed"));
@@ -232,4 +264,4 @@
   //   streamDoneToResults, autoI1Candidates, bestBySpeedOf, pickRunBest, wsSupports,
   //   wsSupportsStream, guiParseTag, guiUpdFor, buildMihomoJson, finalizeScanResults)
   // v2.8.1: + качество строки «лучшего» (rowLossVal, betterEpRow — потери важнее пинга)
-  window.__WSGUI = { S, syncStateFromInputs, syncInputsFromState, syncCfgFromInputs, syncCfgInputsFromState, runScan: () => runScan().catch((e) => console.error("runScan:", e)), buildScanCmd, buildScanArgs, parseExtraArgs, argPath, buildCheckCmd, buildI1Cmd, parseI1Output, finishI1, i1FromScan, checkWarpscout, bindProcEvents, restoreState, computePaths, buildConf, buildClashYaml, buildMihomoJson, buildWireSockConf, saveConf, parseReport, switchTab, parseConfText, applyImportedConf, applyImportedState, applyImportedPresets, applyFoundCmd, parseEndpoint, splitEpPort, safeVal, enumOf, clampInt, sanitizeScan, sanitizeCfg, sanitizeHistoryItem, sanitizeQcItem, sanitizePresets, csvSafe, isWgKey, validateAccountJson, normWinPath, isSameWinPath, isWinPathInside, migrateData, migrateAndroidLegacyData, confExportReady, defaultCfg, flushSave, histBestPing, openCompare, renderCmpBody, toggleCmp, fillCmpSelectors, exportTrendCsv, importAccount, registerHintFor, renderDataFolder, detectUdfJunction, repairUdfJunction, migrateLegacyData, applyDataRoot, exeDirName, exeFileName, resolveWarpscoutPath, wsCandidates, wsFileExists, wsDiagText, openWsFolder, updateWsFullPath, qrPagesFor, qrB64url, showConfQr, renderQrPage, endpointGroups, renderNodeFilterBadge, applyScanLock, setScanParamsLocked, normI1Store, isI1RawPacket, PRESETS, wsSupports31, scanProtoOf, awg31Args, wsParseTag, wsUpdFor, checkWsUpdate, renderWsUpd, wsSupports, wsSupportsStream, streamParseLine, streamEpToRow, streamDoneToResults, streamNum, autoI1Candidates, bestBySpeedOf, pickRunBest, rowLossVal, betterEpRow, finalizeScanResults, finishScanStream, guiParseTag, guiUpdFor, checkGuiUpdate, renderGuiUpd, loadHistory, retryHistory, argRawI1, netGuardRun, netGuardParseTargets, netGuardParseOutput, netGuardBuildCmd, loadNetGuard };
+  window.__WSGUI = { S, syncStateFromInputs, syncInputsFromState, syncCfgFromInputs, syncCfgInputsFromState, runScan: () => runScan().catch((e) => console.error("runScan:", e)), buildScanCmd, buildScanArgs, parseExtraArgs, argPath, buildCheckCmd, buildI1Cmd, parseI1Output, finishI1, i1FromScan, checkWarpscout, bindProcEvents, restoreState, computePaths, buildConf, buildClashYaml, buildMihomoJson, buildWireSockConf, saveConf, parseReport, switchTab, parseConfText, applyImportedConf, applyImportedState, applyImportedPresets, applyFoundCmd, parseEndpoint, splitEpPort, safeVal, enumOf, clampInt, sanitizeScan, sanitizeCfg, sanitizeHistoryItem, sanitizeQcItem, sanitizePresets, csvSafe, isWgKey, validateAccountJson, normWinPath, isSameWinPath, isWinPathInside, migrateData, migrateAndroidLegacyData, confExportReady, defaultCfg, flushSave, histBestPing, openCompare, renderCmpBody, toggleCmp, fillCmpSelectors, exportTrendCsv, importAccount, registerHintFor, renderDataFolder, detectUdfJunction, repairUdfJunction, migrateLegacyData, applyDataRoot, exeDirName, exeFileName, resolveWarpscoutPath, wsCandidates, wsFileExists, wsDiagText, openWsFolder, updateWsFullPath, qrPagesFor, qrB64url, showConfQr, renderQrPage, endpointGroups, renderNodeFilterBadge, applyScanLock, setScanParamsLocked, normI1Store, isI1RawPacket, PRESETS, wsSupports31, scanProtoOf, awg31Args, wsParseTag, wsUpdFor, checkWsUpdate, renderWsUpd, wsSupports, wsSupportsStream, streamParseLine, streamEpToRow, streamDoneToResults, streamNum, autoI1Candidates, bestBySpeedOf, pickRunBest, rowLossVal, betterEpRow, finalizeScanResults, finishScanStream, guiParseTag, guiUpdFor, checkGuiUpdate, renderGuiUpd, loadHistory, retryHistory, argRawI1, netGuardRun, netGuardParseTargets, netGuardMaybeMigrateTargets, netGuardParseOutput, netGuardBuildCmd, loadNetGuard };

@@ -1,5 +1,5 @@
 ════════════════════════════════════════════════════════════
- WARPSCOUT GUI v2.9.0 — macOS (Apple Silicon / Intel)
+ WARPSCOUT GUI v2.9.1 — macOS (Apple Silicon / Intel)
  Графическая оболочка для warpscout v0.18.0 (github.com/vernette/warpscout)
 ════════════════════════════════════════════════════════════
 
@@ -155,4 +155,4 @@
  - О найденных проблемах сообщайте в Issues:
    github.com/RVMXL/WarpScoutGUI-AWG/issues
 
- WARPSCOUT GUI v2.9.0 · warpscout v0.18.0
+ WARPSCOUT GUI v2.9.1 · warpscout v0.18.0

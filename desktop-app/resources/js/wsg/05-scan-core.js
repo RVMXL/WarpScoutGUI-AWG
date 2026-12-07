@@ -51,9 +51,14 @@
   function awg31Args() {
     const o = (S.cfg && S.cfg.obf) || {};
     const a = [];
+    // v2.9.1 (Docs AmneziaWG): тайминги/паддинг — range<uint16>, обрезаем 0..65535,
+    // чтобы опечатка в поле не ушла в CLI невалидным значением
     const rng = (flag, v) => {
-      const s = String(v == null ? "" : v).trim();
-      if (/^\d+(-\d+)?$/.test(s)) a.push("-" + flag + " " + s);
+      const m = /^(\d+)(?:-(\d+))?$/.exec(String(v == null ? "" : v).trim());
+      if (!m) return;
+      const lo = Math.min(65535, parseInt(m[1], 10));
+      const hi = m[2] !== undefined ? Math.min(65535, parseInt(m[2], 10)) : null;
+      a.push("-" + flag + " " + (hi === null ? String(lo) : lo + "-" + hi));
     };
     rng("padding", o.cpa);            // ContentPaddingAddition
     rng("rekey-after", o.rekeyAfter); // RekeyAfterTime

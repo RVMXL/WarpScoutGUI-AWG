@@ -354,10 +354,10 @@
     "settings.35": { ru: "⌨ Горячие клавиши", en: "⌨ Keyboard shortcuts" },
     "settings.36": { ru: "● warpscout: не найден — укажите путь в «Настройках»", en: "● warpscout: not found — set the path in 'Settings'" },
     "settings.37": { ru: "warpscout не найден. Скачайте warpscout.exe и укажите путь.", en: "warpscout not found. Download warpscout.exe and set the path." },
-    "settings.38": { ru: "● warpscout v0.18.0 — готов (демо)", en: "● warpscout v0.18.0 — ready (demo)" },
+    "settings.38": { ru: "● warpscout v0.19.0 — готов (демо)", en: "● warpscout v0.19.0 — ready (demo)" },
     /* — v2.7.3: подсказка о новой версии warpscout (статус-линия сайдбара) — */
     "upd.01": { ru: "⬆ warpscout {v} — есть обновление", en: "⬆ warpscout {v} — update available" },
-    "upd.02": { ru: "Вышла warpscout {v}, в комплекте WarpScoutGUI — {cur}. Ядро warpscout входит в состав приложения: обновите WarpScoutGUI, либо укажите свой путь к warpscout в «Настройках», если держите CLI отдельно. Релизы GUI: github.com/RVMXL/WarpScoutGUI-AWG/releases · warpscout: github.com/vernette/warpscout/releases", en: "warpscout {v} is out; WarpScoutGUI ships {cur}. The warpscout core is bundled with the app: update WarpScoutGUI, or point to your own CLI in Settings if you keep a standalone warpscout. GUI releases: github.com/RVMXL/WarpScoutGUI-AWG/releases · warpscout: github.com/vernette/warpscout/releases" },
+    "upd.02": { ru: "Вышла warpscout {v}, в комплекте WarpScoutGUI — {cur}. Клик открывает последний релиз warpscout (vernette). Ядро входит в состав приложения: либо обновите WarpScoutGUI (строка ⬆ WarpScoutGUI), либо укажите свой путь к CLI в «Настройках». Релизы warpscout: github.com/vernette/warpscout/releases · Релизы GUI: github.com/RVMXL/WarpScoutGUI-AWG/releases", en: "warpscout {v} is out; WarpScoutGUI ships {cur}. Click opens the latest warpscout release (vernette). The core is bundled with the app: either update WarpScoutGUI (the ⬆ WarpScoutGUI row) or point to your own CLI in Settings. warpscout releases: github.com/vernette/warpscout/releases · GUI releases: github.com/RVMXL/WarpScoutGUI-AWG/releases" },
     /* ── v2.8.0: новые функции (поток, автоподбор I1, банер GUI, экспорт, история) ── */
     "upd.03": { ru: "⬆ WarpScoutGUI {v} — есть обновление", en: "⬆ WarpScoutGUI {v} — update available" },
     "upd.04": { ru: "Вышла WarpScoutGUI {v}, у вас {cur}. Клик открывает страницу релизов — скачайте архив вашей платформы и замените папку целиком (пререлизы этой строкой не считаются).", en: "WarpScoutGUI {v} is out, you have {cur}. Click opens the releases page — download the archive for your platform and replace the folder (pre-releases are not counted here)." },
@@ -373,12 +373,12 @@
     "ng.01": { ru: "Проверять сеть, если скан вернул ноль рабочих эндпоинтов", en: "Check the network when a scan returns zero working endpoints" },
     "ng.02": { ru: "Цели (ip:port через запятую)", en: "Targets (ip:port, comma-separated)" },
     "ng.02e": { ru: "Список целей пуст или некорректен — ожидается ip:port", en: "Target list is empty or invalid — ip:port expected" },
-    "ng.03": { ru: "Если скан не нашёл ни одного эндпоинта, программа коротким TCP-коннектом проверяет внешние цели и подсказывает: «диапазон пуст или фильтр жёсткий» или «сеть недоступна». Цели по умолчанию — DNS Яндекса и AliDNS: 1.1.1.1 и 8.8.8.8 сознательно не используются, они из РФ часто недоступны.", en: "When a scan finds no endpoints, the app makes a quick TCP check of external targets to tell a dead range or harsh filtering from a dead network. Defaults are Yandex DNS and AliDNS; 1.1.1.1 and 8.8.8.8 are deliberately avoided — they are often unreachable from Russia." },
+    "ng.03": { ru: "Если скан не нашёл ни одного эндпоинта, программа коротким TCP-коннектом проверяет внешние цели и подсказывает: «диапазон пуст или фильтр жёсткий», «фильтрация произвольного TCP» или «сеть недоступна». Цели по умолчанию: ya.ru и mail.ru (TCP 443 — держатся в белых списках РФ) и DNS Яндекса/AliDNS (TCP 53); 1.1.1.1 и 8.8.8.8 сознательно не используются, они из РФ часто недоступны.", en: "When a scan finds no endpoints, the app makes a quick TCP check of external targets to tell a dead range, harsh filtering, or a filtered network from a dead one. Defaults: ya.ru and mail.ru (TCP 443 — kept on Russian whitelists) and Yandex DNS/AliDNS (TCP 53); 1.1.1.1 and 8.8.8.8 are deliberately avoided — they are often unreachable from Russia." },
     "ng.04": { ru: "Сеть работает: {n}/{m} целей отвечают. Пустой результат — вероятнее всего, диапазон пуст, фильтр жёсткий или эндпоинты отбракованы: попробуйте другой профиль I1, find-junk или MASQUE.", en: "The network is fine: {n}/{m} targets answer. An empty scan most likely means a dead range, harsh filtering, or rejected endpoints: try another I1 profile, find-junk, or MASQUE." },
     "ng.05": { ru: "Сеть в целом доступна: {n}/{m} целей отвечают (остальные могли быть заблокированы). Пустой результат — смотрите профили I1 / find-junk / MASQUE.", en: "The network is mostly fine: {n}/{m} targets answer (the rest may be blocked). For an empty scan see I1 profiles / find-junk / MASQUE." },
     "ng.06": { ru: "Ни одна из {m} целей не отвечает — похоже, интернет или исходящий TCP недоступен. Скан вернул пусто, возможно, из-за сети: проверьте соединение и VPN/файрвол.", en: "None of the {m} targets answers — the internet or outgoing TCP looks unavailable. The scan came back empty, possibly because of the network: check the connection and VPN/firewall." },
     "ng.07": { ru: "Гард сети:", en: "Net guard:" },
-    "ng.08": { ru: "Проверку сети выполнить не удалось (команда не запустилась).", en: "The network check could not run (the command failed to start)." },
+    "ng.08": { ru: "Проверку сети выполнить не удалось (команда не запустилась или не завершилась за отведённое время).", en: "The network check could not run (the command failed to start or did not finish in time)." },
     "ng.09": { ru: "Проверка не выполнялась", en: "No check has run yet" },
     "ng.10": { ru: "Проверить сейчас", en: "Check now" },
     "ng.10d": { ru: "В демо-режиме и на Android проверка сети не выполняется", en: "The network check does not run in the demo or on Android" },
@@ -970,6 +970,11 @@
     "an.t.s34": { ru: "S3/S4 (AWG 2.0)", en: "S3/S4 (AWG 2.0)" },
     "an.t.h": { ru: "H1–H4", en: "H1–H4" },
     "an.t.hsmall": { ru: "Значения H < 5", en: "H values < 5" },
+    "an.t.hoverlap": { ru: "Пересечение H1–H4", en: "H1–H4 overlap" },
+    "an.t.hp": { ru: "HeaderProtectionKey", en: "HeaderProtectionKey" },
+    "an.t.hps": { ru: "S1–S4 для Header Protection", en: "S1–S4 for Header Protection" },
+    "an.t.hpcusth": { ru: "H1–H4 при Header Protection", en: "H1–H4 with Header Protection" },
+    "an.t.rt": { ru: "RandomTrailers и S1–S4", en: "RandomTrailers and S1–S4" },
     "an.t.i1": { ru: "I1 — сигнатура протокола", en: "I1 — protocol signature" },
     "an.t.i1err": { ru: "Проблема в I1", en: "I1 issue" },
     "an.t.chain": { ru: "Размер цепочки I1–I5", en: "I1–I5 chain size" },
@@ -1005,6 +1010,15 @@
     "an.d.h.dup": { ru: "H1–H4 повторяются — конфиг невалиден (значения должны быть уникальны)", en: "H1–H4 repeat — the config is invalid (values must be unique)" },
     "an.d.h.ranges": { ru: "H1–H4 заданы диапазонами — режим AWG 2.0: случайное значение на соединение", en: "H1–H4 are ranges — the AWG 2.0 mode: a random value per connection" },
     "an.d.h.unique": { ru: "H1–H4 уникальны — сигнатура handshake скрыта", en: "H1–H4 are unique — the handshake signature is hidden" },
+    "an.d.h.hpstd": { ru: "HeaderProtectionKey задан, H1–H4 — стандартные 1/2/3/4: рекомендация Docs для AWG 3.1 — пользовательские заголовки отключаются, типы пакетов прячет Header Protection", en: "HeaderProtectionKey is set, H1–H4 are the standard 1/2/3/4: the Docs recommendation for AWG 3.1 — custom headers are disabled and Header Protection hides the packet types" },
+    "an.d.hoverlap": { ru: "Диапазоны H1–H4 пересекаются — Docs запрещают: у разных типов пакетов не должно быть общих значений заголовка", en: "The H1–H4 ranges overlap — forbidden by the Docs: different packet types must not share header values" },
+    "an.d.hp.ok": { ru: "Ключ HeaderProtectionKey валиден (32 байта, base64) — ChaCha20-маскировка служебных частей пакетов AWG 3.1", en: "The HeaderProtectionKey is valid (32 bytes, base64) — the AWG 3.1 ChaCha20 masking of packet service parts" },
+    "an.d.hp.badkey": { ru: "HeaderProtectionKey не похож на 32-байтный base64-ключ — демон не сможет его применить; сгенерируйте заново кнопкой «HeaderProtectionKey»", en: "HeaderProtectionKey does not look like a 32-byte base64 key — the daemon cannot apply it; regenerate it with the HeaderProtectionKey button" },
+    "an.d.hp.custh": { ru: "Docs рекомендуют при Header Protection держать H1–H4 в стандартных значениях 1/2/3/4 — сейчас заданы пользовательские заголовки", en: "The Docs recommend keeping H1–H4 at the standard 1/2/3/4 when Header Protection is on — custom headers are set now" },
+    "an.d.hp.small": { ru: "Для Header Protection каждый заданный S1–S4 должен быть ≥ 12 байт — nonce берётся из первых 12 байт префикса", en: "For Header Protection every set S1–S4 must be ≥ 12 bytes — the nonce comes from the first 12 bytes of the prefix" },
+    "an.d.hp.nos": { ru: "HeaderProtectionKey задан, но S1–S4 отсутствуют — nonce для ChaCha20 брать неоткуда, задайте S1–S4 ≥ 12", en: "HeaderProtectionKey is set but S1–S4 are missing — there is no nonce source for ChaCha20; set S1–S4 ≥ 12" },
+    "an.d.hp.part": { ru: "HeaderProtectionKey задан, но заданы не все S1–S4 — для полного покрытия Init/Response/Cookie/Data нужны все четыре ≥ 12", en: "HeaderProtectionKey is set but not all S1–S4 are defined — all four ≥ 12 are needed to cover Init/Response/Cookie/Data" },
+    "an.d.rt.unequal": { ru: "При RandomTrailers Docs рекомендуют одинаковые S1=S2=S3=S4 — пакеты случайного размера легче перепутать типами", en: "With RandomTrailers the Docs recommend equal S1=S2=S3=S4 — random-size packets are easier to mistype" },
     "an.d.hsmall": { ru: "Значения H < 5 пересекаются с типами пакетов WireGuard (1–4), рекомендуется ≥ 5", en: "H values below 5 collide with WireGuard packet types (1–4); ≥ 5 is recommended" },
     "an.d.i1.setp": { ru: "I1 задан — имитирует {p}", en: "I1 is set — mimics {p}" },
     "an.d.i1.set": { ru: "I1 задан (кастомная маска)", en: "I1 is set (a custom mask)" },
@@ -1217,6 +1231,8 @@
       el.textContent = t("status.01");
       el.className = "statusline__row";
     }
+    // v2.9.1: версия warpscout в подвале «Ещё» (12-socks-tools-ui) — синхронно с этой строкой
+    try { if (typeof updateHomeFootVer === "function") updateHomeFootVer(); } catch (e) {}
   }
 
   // подсказка в «Настройках» о статусе warpscout (v1.6.0 — с учётом языка;

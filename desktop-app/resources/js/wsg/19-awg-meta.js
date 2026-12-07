@@ -84,6 +84,20 @@
     return { val: Number.isNaN(n) ? null : n, isRange: false, raw: s };
   }
 
+  /* v2.9.1 (Docs AmneziaWG): интервал значения H — [a,b] для «a-b», [a,a] для
+     числа, null для пустого/битого. Для проверки пересечения H1–H4
+     («диапазоны H1–H4 не должны пересекаться между собой»). */
+  function awgHInterval(h) {
+    if (!h || h.raw === null || h.val === null) return null;
+    if (h.isRange) {
+      const em = /^(\d+)-(\d+)$/.exec(String(h.raw));
+      if (!em) return null;
+      const a = parseInt(em[1], 10), b = parseInt(em[2], 10);
+      return a <= b ? [a, b] : [b, a];
+    }
+    return [h.val, h.val];
+  }
+
   /* потолок MTU по поколению (наши ключи ver): обфускация добавляет overhead */
   function awgMtuCeiling(ver) {
     switch (ver) {

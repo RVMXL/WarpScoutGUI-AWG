@@ -114,7 +114,8 @@
     });
 
     $("#btnTheme").addEventListener("click", toggleTheme);
-    // v2.7.3: строка «⬆ warpscout … — есть обновление» открывает страницу релизов GUI
+    // v2.7.3: строка «⬆ warpscout … — есть обновление»; с v2.9.1 клик открывает
+    // последний релиз warpscout у vernette (ядро), а не релизы GUI — за них отвечает строка ⬆ WarpScoutGUI
     const stUpd = $("#stWsUpd");
     if (stUpd) {
       stUpd.addEventListener("click", openWsUpd);
@@ -545,7 +546,7 @@
     bindI1GenUI(); // v2.9.0: генератор I1-масок (17/18) — кнопка/панель/копирование в карточке обфускации
     bindAnalyzerUI(); // v2.9.0: анализатор конфига (19/20) — кнопка 🔬 + H-диапазоны + HP-ключ
     if (IS_MOCK) {
-      S.wsVersion = "0.18.0"; // демо: считаем warpscout найденным
+      S.wsVersion = "0.19.0"; // v2.9.1: демо — ядро комплекта 0.19.0
       renderStatusWs();
       checkWsUpdate(); // v2.7.3: демо-подсказка о новой версии warpscout (условные данные)
       checkGuiUpdate(); // v2.8.0 (F2): демо-банер новой версии GUI (условные данные)

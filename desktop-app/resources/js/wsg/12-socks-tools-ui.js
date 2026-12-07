@@ -551,9 +551,15 @@
       '<div class="home-lang"><div class="lang-switch" role="group" data-i18n="off" aria-label="Язык / Language">' +
       '<button class="lang-switch__btn' + (LANG === "en" ? "" : " is-active") + '" type="button" data-lang="ru" aria-label="Русский">RU</button>' +
       '<button class="lang-switch__btn' + (LANG === "en" ? " is-active" : "") + '" type="button" data-lang="en" aria-label="English">EN</button>' +
-      '</div></div><div class="home-foot">WARPSCOUT GUI v' + (window.NL_APPVERSION || "2.5.2") + ' · warpscout v0.18.0<br>' + t("misc.08") + '</div></div>');
+      '</div></div><div class="home-foot">WARPSCOUT GUI v' + (window.NL_APPVERSION || "2.5.2") + ' · <span id="homeFootWsVer">warpscout</span><br>' + t("misc.08") + '</div></div>');
     more.id = "tab-more";
     more.setAttribute("aria-label", t("misc.02"));
+    // v2.9.1: версия warpscout в подвале — живая (заполняется из S.wsVersion через
+    // updateHomeFootVer после checkWarpscout), раньше здесь был жёсткий «0.18.0»
+    function updateHomeFootVer() {
+      const elv = $("#homeFootWsVer");
+      if (elv && S.wsVersion) elv.textContent = "warpscout v" + S.wsVersion;
+    }
     main.insertBefore(home, main.firstChild);
     main.appendChild(more);
     // ── нижняя навигация (v2.5.2: контурные SVG-иконки) ──
