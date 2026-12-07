@@ -217,25 +217,26 @@
     sel.innerHTML = parts.join("");
   }
 
-  /* ───────── UI генератора (панель в карточке «Параметры обфускации») ───────── */
+  /* ───────── UI генератора (v2.9.2: раскрывающийся раздел <details id="i1GenDetails">
+     в карточке «Параметры обфускации»; до v2.9.2 это была скрытая панель #i1GenPanel
+     с кнопкой-переключателем #btnI1Gen — по запросу пользователя переделано на
+     компактную строку в стиле «WARP-in-WARP» со «Скан») ───────── */
 
-  function i1LibTogglePanel(show) {
-    const panel = $("#i1GenPanel");
-    if (!panel) return;
-    const willShow = show === undefined ? panel.classList.contains("hidden") : !!show;
-    if (willShow) {
-      i1LibFillSelect($("#i1GenPreset"));
-      const hint = $("#i1GenHint");
-      if (hint) hint.textContent = t("i1gen.hint");
-    }
-    panel.classList.toggle("hidden", !willShow);
-    const btn = $("#btnI1Gen");
-    if (btn) btn.classList.toggle("is-active", willShow);
+  /* открытие/язык: при открытых деталях наполняем селект и подсказку; безопасно звать всегда */
+  function i1LibSyncDetails() {
+    const det = $("#i1GenDetails");
+    if (!det || !det.open) return;
+    i1LibFillSelect($("#i1GenPreset"));
+    const hint = $("#i1GenHint");
+    if (hint) hint.textContent = t("i1gen.hint");
   }
 
   function i1LibRerender() {
-    const panel = $("#i1GenPanel");
-    if (panel && !panel.classList.contains("hidden")) i1LibFillSelect($("#i1GenPreset"));
+    i1LibSyncDetails(); // v2.9.2: <details> открыт → перерисовать селект на новом языке
+    // v2.9.2: селект библиотеки в «Поиске параметров» (fjI1LibPreset) — подписи
+    // двуязычные, при смене языка перерисовываем независимо от видимости поля
+    const fj = $("#fjI1LibPreset");
+    if (fj) i1LibFillSelect(fj);
   }
 
   /* QUIC-пресеты требуют WebCrypto (subtle); захваты и DNS/STUN/NTP/DTLS — нет */
@@ -267,8 +268,9 @@
   }
 
   function bindI1GenUI() {
-    const btn = $("#btnI1Gen");
-    if (btn) btn.addEventListener("click", () => i1LibTogglePanel());
+    // v2.9.2: <details> сам открывается/закрывается — слушаем toggle и наполняем селект
+    const det = $("#i1GenDetails");
+    if (det) det.addEventListener("toggle", () => i1LibSyncDetails());
     const apply = $("#btnI1GenApply");
     if (apply) apply.addEventListener("click", () => { i1LibApply().catch((e) => console.error("i1Gen:", e)); });
     const copy = $("#btnI1GenCopy");

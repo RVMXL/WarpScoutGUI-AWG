@@ -18,6 +18,12 @@
   --accent-soft: rgba(242, 124, 32, 0.14);
   --accent-line: rgba(242, 124, 32, 0.35);
   --accent-text: #ffb06a;
+  /* v2.9.2 (запрос пользователя): единые «рядовые» кнопки (btn--ghost/btn--accent):
+     заливка + рамка — серые в тёмной теме, при наведении светлее, при нажатии — оранжевые */
+  --btn-fill: #1f262e;
+  --btn-fill-hover: #2a333d;
+  --btn-fill-border: #313a45;
+  --btn-fill-border-hover: #414c58;
   --ok: #46c26e;
   --ok-soft: rgba(70, 194, 110, 0.13);
   --warn: #e0a63a;
@@ -248,10 +254,31 @@ body {
   color: #ef8b80;
 }
 .btn--danger:hover { background: rgba(224, 91, 77, 0.22); border-color: var(--err); }
-.btn--ghost { background: transparent; border-color: transparent; color: var(--text-dim); }
-.btn--ghost:hover { background: var(--bg-card-hover); border-color: var(--border); color: var(--text); }
 .btn--sm { padding: 4px 9px; min-height: 28px; font-size: 12px; border-radius: 7px; }
 .btn--xl { padding: 11px 22px; min-height: 46px; font-size: 15px; border-radius: 11px; }
+
+/* ═══ v2.9.2 (запрос пользователя): единый стиль «рядовых» кнопок действия.
+   Прежде btn--ghost (без рамки и заливки) выглядел как текстовая метка, а
+   btn--accent — постоянным оранжевым контуром. Теперь обе — с рамкой и заливкой:
+   в тёмной теме серые, в светлой бежевые; при наведении серый светлее, бежевый
+   ярче; при нажатии (и в активном/включённом состоянии — is-toggled/is-on)
+   кнопка загорается оранжевым. Имена классов сохранены для совместимости. ═══ */
+.btn--ghost, .btn--accent {
+  background: var(--btn-fill);
+  border-color: var(--btn-fill-border);
+  color: var(--text);
+}
+.btn--ghost:hover, .btn--accent:hover {
+  background: var(--btn-fill-hover);
+  border-color: var(--btn-fill-border-hover);
+  color: var(--text);
+}
+.btn--ghost:active, .btn--accent:active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #17100a;
+  box-shadow: 0 2px 14px rgba(242, 124, 32, 0.35);
+}
 
 /* ═══ Forms ═══ */
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
@@ -353,6 +380,26 @@ textarea { resize: vertical; min-height: 40px; line-height: 1.4; }
 /* v2.6.4: живой индикатор фильтров узлов — компактный, не распирает шапку карточки */
 .badge--filter { max-width: 46%; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: middle; }
 .mono-badge { font-family: var(--mono); font-size: 11px; color: var(--text-dim); background: var(--bg-input); border: 1px solid var(--border-soft); padding: 2px 7px; border-radius: 5px; margin-left: 8px; }
+/* ── v2.9.2 (запрос пользователя): имя конфига над предпросмотром — кликабельная
+   строка. Карандаш — псевдоэлементом (не попадает в textContent, который читают
+   «Сохранить как…»/QR/QC-экспорт как имя файла), при редактировании скрывается. ── */
+.mono-badge--confname { cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s; user-select: none; }
+.mono-badge--confname::before { content: "✎ "; color: var(--text-faint); font-size: 10px; }
+.mono-badge--confname:hover { color: var(--accent-text); border-color: var(--accent-line); background: var(--accent-soft); }
+.mono-badge--confname:hover::before { color: var(--accent-text); }
+.mono-badge--confname:focus-visible { outline: 1px solid var(--accent-line); outline-offset: 1px; }
+.mono-badge--confname.is-editing { cursor: text; }
+.mono-badge--confname.is-editing::before { display: none; }
+/* при редактировании поле и суффикс «.conf» держатся одной строкой
+   (на узких экранах бейдж целиком может перенестись — но не рваться посередине) */
+.mono-badge--confname.is-editing { display: inline-flex; align-items: center; white-space: nowrap; }
+.confname-input {
+  font-family: var(--mono); font-size: 11px; color: var(--text);
+  background: var(--bg-card); border: 1px solid var(--accent-line); border-radius: 4px;
+  padding: 1px 4px; outline: none; min-width: 10ch; max-width: 34ch;
+}
+.confname-input:focus { box-shadow: 0 0 0 1px var(--accent-line); }
+.confname-ext { color: var(--text-faint); margin-left: 1px; }
 
 /* ═══ Scan tab ═══ */
 .scan-grid { display: grid; grid-template-columns: minmax(360px, 480px) minmax(0, 1fr); gap: 18px; align-items: start; height: 100%; }
@@ -480,9 +527,18 @@ textarea { resize: vertical; min-height: 40px; line-height: 1.4; }
 .config-grid { display: grid; grid-template-columns: minmax(380px, 500px) minmax(0, 1fr); gap: 18px; align-items: start; height: 100%; }
 .config-form { display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 40px); overflow-y: auto; padding-right: 6px; }
 .config-preview { min-width: 0; }
-.card--preview { height: calc(100vh - 40px); }
+/* v2.9.2 (запрос пользователя): фиксированная высота «calc(100vh - 40px)» убрана —
+   предпросмотр растёт по содержимому: весь текст конфига виден без внутренней
+   прокрутки; в двухколоночном десктоп-виде правая колонка (config-preview)
+   отдаёт карточке всё свободное место и сама скроллится, только если текст
+   действительно длиннее вьюпорта (см. блок 1081px ниже) */
+.card--preview { height: auto; }
 .conf {
-  flex: 1;
+  /* v2.9.2 (запрос пользователя): flex 1 0 auto вместо flex 1 — база по содержимому
+     (не 0%), shrink 0: pre никогда не сжимается ниже своего текста → внутренней
+     вертикальной прокрутки нет, всё помещение конфига видно целиком; при коротком
+     конфиге grow добирает свободное место карточки, как раньше */
+  flex: 1 0 auto;
   font-family: var(--mono);
   font-size: 12px;
   line-height: 1.6;
@@ -492,7 +548,12 @@ textarea { resize: vertical; min-height: 40px; line-height: 1.4; }
   border-radius: 8px;
   padding: 12px 14px;
   overflow: auto;
-  white-space: pre;
+  /* v2.9.2 (запрос пользователя): длинный I1 переносится на следующую строку,
+     а не уходит за правый край (было white-space: pre — scrollWidth до 18 000 px);
+     overflow-wrap: anywhere рвёт безпробельные base64-цепочки, а raw-форма
+     «<b 0x…>» дополнительно переносится по пробелам между байтами */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   user-select: text;
   min-height: 200px;
 }
@@ -502,6 +563,44 @@ textarea { resize: vertical; min-height: 40px; line-height: 1.4; }
 .conf .c-val { color: #d7e2ec; }
 .cfg-advanced > summary { cursor: pointer; color: var(--text-dim); font-size: 12.5px; font-weight: 600; padding: 2px 0 8px; }
 .cfg-advanced > summary:hover { color: var(--text); }
+/* v2.9.2 (запрос пользователя): генератор I1 — раскрывающийся раздел в зоне
+   параметров обфускации (в стиле «WARP-in-WARP» со «Скан»): компактная строка,
+   которая выглядит как рядовая кнопка (рамка + заливка), при открытии «загорается»
+   оранжевым — как нажатая. Сам details — сетевой ребёнок .form-grid
+   («Дополнительно»), занимает всю ширину; сводка — блочная строка-кнопка. */
+.i1-gen { margin-top: 2px; grid-column: 1 / -1; }
+.i1-gen > summary {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  min-height: 28px;
+  border-radius: 7px;
+  background: var(--btn-fill);
+  border: 1px solid var(--btn-fill-border);
+  color: var(--text);
+  transition: background 0.13s, border-color 0.13s, color 0.13s, box-shadow 0.13s;
+}
+.i1-gen > summary::-webkit-details-marker { display: none; }
+.i1-gen > summary::after { content: "▾"; color: var(--text-faint); font-size: 10px; }
+.i1-gen > summary:hover { background: var(--btn-fill-hover); border-color: var(--btn-fill-border-hover); }
+.i1-gen[open] > summary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #17100a;
+  box-shadow: 0 2px 14px rgba(242, 124, 32, 0.35);
+}
+.i1-gen[open] > summary::after { color: #17100a; }
+.i1-gen > .form-grid { padding-top: 10px; }
+.i1-gen > .row-buttons { padding-top: 10px; }
 .row-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* ═══ Account / SOCKS / Tools / Settings ═══ */
@@ -747,6 +846,11 @@ html[data-theme="light"] {
   --accent-soft: rgba(224, 112, 15, 0.12);
   --accent-line: rgba(224, 112, 15, 0.45);
   --accent-text: #b3540a;
+  /* v2.9.2: бежевые рядовые кнопки в светлой теме (при наведении ярче, при нажатии оранжевые) */
+  --btn-fill: #ece6d8;
+  --btn-fill-hover: #f7f2e6;
+  --btn-fill-border: #cdc5b2;
+  --btn-fill-border-hover: #b7ad97;
   --ok: #1e9e56;
   --ok-soft: rgba(30, 158, 86, 0.12);
   --warn: #a8760f;
@@ -964,16 +1068,15 @@ html[data-theme="light"] .socks-info { border-color: rgba(30, 158, 86, 0.4); }
 
 /* ═══════════ v1.5.0 — тренд пинга, импорт .conf, полировка деталей ═══════════ */
 
-/* — кнопка с акцентной рамкой (импорт .conf целиком) — */
-.btn--accent {
-  background: var(--accent-soft);
+/* v2.9.2: единый стиль рядовых кнопок перенесён к .btn--ghost (после .btn--sm) —
+   здесь остаётся только активное (включённое) состояние: оранжевое свечение */
+.btn--accent.is-active, .btn--ghost.is-active,
+.btn--accent.is-toggled, .btn--ghost.is-toggled {
+  background: var(--accent);
   border-color: var(--accent);
-  color: var(--accent);
-  font-weight: 600;
-  transition: background 0.13s, color 0.13s, box-shadow 0.13s, transform 0.13s;
+  color: #17100a;
+  box-shadow: 0 2px 14px rgba(242, 124, 32, 0.35);
 }
-.btn--accent:hover { background: var(--accent); color: #17100a; box-shadow: 0 3px 16px rgba(242, 124, 32, 0.35); }
-.btn--accent:active { transform: translateY(1px); }
 
 /* — тренд лучшего пинга (панель истории) — */
 .trend {
@@ -1796,7 +1899,10 @@ html[data-theme="light"] .batch-bar__go { color: #fff6ee; }
   body:not(.touch-ui) .log-wrap .log { flex: 1 1 auto; min-height: 0; max-height: none; }
   body:not(.touch-ui) .config-preview { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
   body:not(.touch-ui) .config-preview > #cardExport { flex: 0 0 auto; }
-  body:not(.touch-ui) .card--preview { height: auto; flex: 1 1 auto; min-height: 280px; }
+  /* v2.9.2 (запрос пользователя): shrink 0 — предпросмотр не сжимается ниже своего
+     текста («полностью помещается по вертикали»); если контент карточек выше
+     вьюпорта, скроллится сама колонка (config-preview), а не текст внутри pre */
+  body:not(.touch-ui) .card--preview { height: auto; flex: 1 0 auto; min-height: 280px; }
 }
 
 /* ── v2.8.2 (вариант 1): «Свои флаги CLI» — mono-поле и строка живой валидации ── */

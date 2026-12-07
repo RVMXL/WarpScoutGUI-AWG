@@ -91,6 +91,19 @@
     return s;
   }
 
+  /* ── v2.9.2 (запрос пользователя): база имени конфига (без «.conf») ──
+     Расширение фиксировано: хвост «.conf» (один, регистронезависимо) снимается,
+     файловые метасимволы Windows/Linux и переводы строк вычищаются, потолок 80 —
+     имя уходит в defaultPath диалога «Сохранить как…». Пусто → авто-имя по версии. */
+  function sanitizeConfName(src) {
+    let s = strField(src, 200).replace(/[\r\n\t]+/g, " ");
+    s = s.replace(/[\\/:*?"<>|]/g, "").trim();
+    s = s.replace(/\.conf$/i, "").trim();
+    s = s.replace(/\s{2,}/g, " ");
+    if (s.length > 80) s = s.slice(0, 80).trim();
+    return s;
+  }
+
   function sanitizeCfg(src) {
     const c = defaultCfg();
     if (!src || typeof src !== "object" || Array.isArray(src)) return c;
@@ -104,6 +117,8 @@
     c.allowed = enumOf(strField(src.allowed, 10), ["both", "v4", "v6", "custom"], "both");
     c.allowedCustom = strField(src.allowedCustom, 300);
     c.tableOff = !!src.tableOff;
+    // v2.9.2 (запрос пользователя): своё имя конфига — база без «.conf», пусто = авто
+    c.confName = sanitizeConfName(src.confName);
     // v2.7.0: экспорт в сторонние клиенты — reserved только цифры/запятые (YAML-флоу
     // список), доп. ключи WireSock — однострочные тексты без переводов строк
     c.reserved = strField(src.reserved, 40).replace(/[^0-9,]/g, "").replace(/,+$/, "").trim();

@@ -385,6 +385,11 @@
     "ng.00": { ru: "Гард сети", en: "Network guard" },
     "tools.37": { ru: "Шаблон: <b 0x…><r 23><b 0x…> — вставьте готовый пакет", en: "Template: <b 0x…><r 23><b 0x…> — paste a ready packet" },
     "tools.38": { ru: "Шаблон I1", en: "I1 template" },
+    // v2.9.2: источник I1 «Библиотека GUI» в find-junk — те же маски, что у генератора на «Конфиг»
+    "tools.39": { ru: "Библиотека GUI (захваты, QUIC, DNS/STUN/NTP/DTLS)", en: "GUI library (captures, QUIC, DNS/STUN/NTP/DTLS)" },
+    "tools.40": { ru: "Маска из библиотеки GUI", en: "Mask from the GUI library" },
+    "tools.41": { ru: "свой домен для QUIC-пресетов, напр. ya.ru", en: "custom domain for QUIC presets, e.g. ya.ru" },
+    "tools.42": { ru: "Готовая маска уходит в find-junk пакетом -i1: захваты — снятые с живых соединений пакеты, QUIC — валидный Initial под выбранный SNI (нужен WebCrypto). Домен — только для пресета «Свой домен».", en: "The ready mask goes to find-junk as an -i1 packet: captures are packets taken from live connections, QUIC is a valid Initial for the chosen SNI (WebCrypto required). The domain is only for the 'Custom domain' preset." },
     "scan.autoi1.01": { ru: "Автоподбор профиля I1", en: "Auto I1 profile search" },
     "scan.autoi1.02": { ru: "Если скан пустой — сама переберёт профили QUIC, DNS, SIP, STUN, Random и оставит сработавший в конструкторе. Только для AmneziaWG; скан может занять заметно дольше.", en: "If the scan comes back empty, profiles QUIC, DNS, SIP, STUN, Random are tried automatically and the working one stays in the constructor. AWG only; the scan may take noticeably longer." },
     "scan.autoi1.03": { ru: "Автоподбор I1: профиль {p} ({n}/{m})", en: "Auto I1: profile {p} ({n}/{m})" },
@@ -529,6 +534,12 @@
     "conf.io.23": { ru: "PublicKey берётся из аккаунта", en: "PublicKey comes from the account" },
     "conf.io.24": { ru: "PresharedKey не поддерживается", en: "PresharedKey is not supported" },
     "conf.io.25": { ru: "I2–I5 отсутствуют в полях GUI", en: "I2–I5 have no fields in the GUI" },
+    /* — conf.rename — */
+    /* — v2.9.2 (запрос пользователя): имя конфига — кликабельная строка — */
+    "conf.rename.01": { ru: "Нажмите, чтобы переименовать конфиг — расширение .conf не редактируется", en: "Click to rename the config — the .conf extension is fixed" },
+    "conf.rename.02": { ru: "Конфиг переименован: {name}", en: "Config renamed: {name}" },
+    "conf.rename.03": { ru: "Имя конфига сброшено на автоматическое", en: "Config name reset to automatic" },
+    "conf.rename.04": { ru: "Имя конфига (расширение .conf фиксировано)", en: "Config name (the .conf extension is fixed)" },
     /* — misc — */
     /* — qr — */
     "misc.10": { ru: "QR-модуль не загружен", en: "QR module not loaded" },
@@ -899,7 +910,7 @@
     "i1.g.dns": { ru: "DNS-ответы (генерация)", en: "DNS replies (generated)" },
     "i1.g.std": { ru: "Стандартные протоколы", en: "Standard protocols" },
     "i1.g.none": { ru: "Без маскировки", en: "No masking" },
-    "i1gen.btn": { ru: "🎲 Генератор I1", en: "🎲 I1 generator" },
+    "i1gen.summary": { ru: "🎲 Генератор I1 — маски, захваты, QUIC/DNS/STUN/NTP/DTLS", en: "🎲 I1 generator — masks, captures, QUIC/DNS/STUN/NTP/DTLS" }, // v2.9.2: строка-раздел вместо кнопки
     "i1gen.preset": { ru: "Пресет маски", en: "Mask preset" },
     "i1gen.domain": { ru: "Свой домен (для QUIC-пресетов)", en: "Custom domain (for QUIC presets)" },
     "i1gen.apply": { ru: "Сгенерировать и подставить", en: "Generate and apply" },

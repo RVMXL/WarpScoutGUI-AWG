@@ -13,10 +13,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'self' ws://127.0.0.1:* ws://localhost:* http://127.0.0.1:* http://localhost:* https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>WARPSCOUT GUI</title>
-  <link rel="stylesheet" href="css/app.css?v=v2.9.1" />
-  <link rel="stylesheet" href="css/touch.css?v=v2.9.1" />
+  <link rel="stylesheet" href="css/app.css?v=v2.9.2" />
+  <link rel="stylesheet" href="css/touch.css?v=v2.9.2" />
   <link rel="icon" href="icons/favicon.png" />
-  <script src="js/demo-touch.js?v=v2.9.1"></script>
+  <script src="js/demo-touch.js?v=v2.9.2"></script>
 </head>
 <body>
   <div id="app" class="app">
@@ -67,7 +67,7 @@
         </div>
         <button class="sidebar__kbd" id="btnTheme" type="button" title="Переключить светлую/тёмную тему" aria-label="Переключить тему">☀ Светлая тема</button>
         <button class="sidebar__kbd" id="btnKbd" type="button" title="Горячие клавиши (?)" aria-label="Горячие клавиши">⌨ подсказки</button>
-        <div class="sidebar__ver">WARPSCOUT GUI v2.9.1 · warpscout v0.18.0</div>
+        <div class="sidebar__ver">WARPSCOUT GUI v2.9.2 · warpscout v0.18.0</div>
       </div>
     </aside>
 
@@ -541,13 +541,16 @@
                   </label>
                   <div class="row-buttons">
                     <button class="btn btn--accent btn--sm" id="btnI1FromScan" type="button" title="Сгенерировать свежий I1 тем же профилем, каким шёл последний скан, и подставить в конфиг">I1 из сканирования</button>
-                    <button class="btn btn--accent btn--sm" id="btnI1Gen" type="button">🎲 Генератор I1</button>
                     <button class="btn btn--accent btn--sm" id="btnImportI1" type="button">Импорт I1 из .conf</button>
                     <button class="btn btn--accent btn--sm" id="btnImportConf" type="button" title="Разобрать весь .conf-файл (WG / AWG 1.5–3.1) и подставить все поля">📥 Импорт .conf целиком</button>
                     <button class="btn btn--accent btn--sm" id="btnClearI1" type="button">Очистить I1</button>
                   </div>
-                  <!-- v2.9.0: панель генератора I1 (17-quic-mask + 18-i1-library) — валидный QUIC под SNI, захваты, DNS/STUN/NTP/DTLS -->
-                  <div id="i1GenPanel" class="hidden" style="margin-top:10px">
+                  <!-- v2.9.2 (запрос пользователя): генератор I1 (17-quic-mask + 18-i1-library) —
+                       раскрывающийся раздел в стиле «WARP-in-WARP» со «Скан»: компактная строка
+                       прямо в зоне параметров обфускации, разворачивается на месте. До этого
+                       (v2.9.0) кнопка «Генератор I1» вываливала форму рядом с собой. -->
+                  <details class="cfg-advanced i1-gen" id="i1GenDetails">
+                    <summary>🎲 Генератор I1 — маски, захваты, QUIC/DNS/STUN/NTP/DTLS</summary>
                     <div class="form-grid form-grid--2">
                       <label class="field">
                         <span class="field__label">Пресет маски</span>
@@ -560,10 +563,10 @@
                     </div>
                     <div class="row-buttons">
                       <button class="btn btn--accent btn--sm" id="btnI1GenApply" type="button">Сгенерировать и подставить</button>
-                      <button class="btn btn--ghost btn--sm" id="btnI1GenCopy" type="button">⧉ Копировать</button>
+                      <button class="btn btn--accent btn--sm" id="btnI1GenCopy" type="button">⧉ Копировать</button>
                     </div>
                     <p class="hint" id="i1GenHint"></p>
-                  </div>
+                  </details>
                   <input type="file" id="importConfFile" accept=".conf,.txt,text/plain" class="hidden" aria-hidden="true" tabindex="-1" />
                   <div class="form-grid form-grid--3" id="cfgAwg31Grid">
                     <label class="field"><span class="field__label">ContentPaddingAddition</span><input type="text" id="cfgCpa" value="27-97" /></label>
@@ -594,7 +597,10 @@
           <div class="config-preview">
             <div class="card card--preview">
               <div class="card__head">
-                <h2>Предпросмотр <span class="mono-badge" id="cfgFileName">warp.conf</span></h2>
+                <!-- v2.9.2 (запрос пользователя): имя конфига — кликабельная строка:
+                     клик открывает inline-редактор, правится база до «.conf»
+                     (расширение фиксировано), пустое имя возвращает авто-вариант -->
+                <h2>Предпросмотр <span class="mono-badge mono-badge--confname" id="cfgFileName" role="button" tabindex="0">warp.conf</span></h2>
                 <div class="card__tools">
                   <button class="btn btn--ghost btn--sm" id="btnConfQr" type="button" title="Показать QR-код конфига (импорт камерой в WireGuard / AmneziaVPN)">▣ QR</button>
                   <button class="btn btn--ghost btn--sm" id="btnCopyConf" type="button">⧉ Копировать</button>
@@ -726,6 +732,7 @@
                 <span class="field__label">Источник I1</span>
                 <select id="fjI1Mode">
                   <option value="gen" selected>Генератор (-gen-i1)</option>
+                  <option value="lib">Библиотека GUI (захваты, QUIC, DNS/STUN/NTP/DTLS)</option>
                   <option value="raw">Raw I1 (-i1)</option>
                   <option value="none">Без I1 (-i1 none)</option>
                 </select>
@@ -734,6 +741,16 @@
               <label class="field" id="fjGenI1Field">
                 <span class="field__label">Профиль I1 <code>-gen-i1</code></span>
                 <select id="fjGenI1"><option value="quic">quic</option><option value="random" selected>random</option><option value="dns">dns</option><option value="sip">sip</option><option value="stun">stun</option></select>
+              </label>
+              <!-- v2.9.2 (запрос пользователя): в «Поиске параметров» — та же библиотека
+                   масок, что и в генераторе I1 на «Конфиг» (v2.9.0): захваты реального
+                   трафика, валидный QUIC под SNI, DNS/STUN/NTP/DTLS. Маска строится
+                   на стороне GUI и уходит в find-junk готовым пакетом -i1. -->
+              <label class="field field--wide" id="fjI1LibField" hidden>
+                <span class="field__label">Маска из библиотеки GUI</span>
+                <select id="fjI1LibPreset"></select>
+                <input type="text" id="fjI1LibDomain" placeholder="свой домен для QUIC-пресетов, напр. ya.ru" spellcheck="false" />
+                <div class="hint">Готовая маска уходит в find-junk пакетом -i1: захваты — снятые с живых соединений пакеты, QUIC — валидный Initial под выбранный SNI (нужен WebCrypto). Домен — только для пресета «Свой домен».</div>
               </label>
               <label class="field field--wide" id="fjI1RawField" hidden>
                 <span class="field__label">Шаблон I1 <code>-i1</code></span>
@@ -1005,28 +1022,28 @@
     <option value="cdn.jsdelivr.net"></option>
   </datalist>
 
-  <script src="js/mock.js?v=v2.9.1"></script>
-  <script src="js/qrcode.js?v=v2.9.1"></script>
+  <script src="js/mock.js?v=v2.9.2"></script>
+  <script src="js/qrcode.js?v=v2.9.2"></script>
   <!-- ARCH-1 (v2.6.0): монолит app.js нарезан на модули — порядок загрузки строго по номеру -->
-  <script src="js/wsg/01-platform.js?v=v2.9.1"></script>
-  <script src="js/wsg/02-state.js?v=v2.9.1"></script>
-  <script src="js/wsg/03-i18n.js?v=v2.9.1"></script>
-  <script src="js/wsg/04-bridge.js?v=v2.9.1"></script>
-  <script src="js/wsg/05-scan-core.js?v=v2.9.1"></script>
-  <script src="js/wsg/06-results-scan.js?v=v2.9.1"></script>
-  <script src="js/wsg/07-config-presets.js?v=v2.9.1"></script>
-  <script src="js/wsg/08-live-qr.js?v=v2.9.1"></script>
-  <script src="js/wsg/09-state-io.js?v=v2.9.1"></script>
-  <script src="js/wsg/10-ui-panels.js?v=v2.9.1"></script>
-  <script src="js/wsg/11-conf-qc-account.js?v=v2.9.1"></script>
-  <script src="js/wsg/12-socks-tools-ui.js?v=v2.9.1"></script>
-  <script src="js/wsg/13-form-paths.js?v=v2.9.1"></script>
-  <script src="js/wsg/14-data-migrations.js?v=v2.9.1"></script>
-  <script src="js/wsg/15-init.js?v=v2.9.1"></script>
-  <script src="js/wsg/16-net-guard.js?v=v2.9.1"></script>
-  <script src="js/wsg/17-quic-mask.js?v=v2.9.1"></script>
-  <script src="js/wsg/18-i1-library.js?v=v2.9.1"></script>
-  <script src="js/wsg/19-awg-meta.js?v=v2.9.1"></script>
-  <script src="js/wsg/20-analyzer.js?v=v2.9.1"></script>
+  <script src="js/wsg/01-platform.js?v=v2.9.2"></script>
+  <script src="js/wsg/02-state.js?v=v2.9.2"></script>
+  <script src="js/wsg/03-i18n.js?v=v2.9.2"></script>
+  <script src="js/wsg/04-bridge.js?v=v2.9.2"></script>
+  <script src="js/wsg/05-scan-core.js?v=v2.9.2"></script>
+  <script src="js/wsg/06-results-scan.js?v=v2.9.2"></script>
+  <script src="js/wsg/07-config-presets.js?v=v2.9.2"></script>
+  <script src="js/wsg/08-live-qr.js?v=v2.9.2"></script>
+  <script src="js/wsg/09-state-io.js?v=v2.9.2"></script>
+  <script src="js/wsg/10-ui-panels.js?v=v2.9.2"></script>
+  <script src="js/wsg/11-conf-qc-account.js?v=v2.9.2"></script>
+  <script src="js/wsg/12-socks-tools-ui.js?v=v2.9.2"></script>
+  <script src="js/wsg/13-form-paths.js?v=v2.9.2"></script>
+  <script src="js/wsg/14-data-migrations.js?v=v2.9.2"></script>
+  <script src="js/wsg/15-init.js?v=v2.9.2"></script>
+  <script src="js/wsg/16-net-guard.js?v=v2.9.2"></script>
+  <script src="js/wsg/17-quic-mask.js?v=v2.9.2"></script>
+  <script src="js/wsg/18-i1-library.js?v=v2.9.2"></script>
+  <script src="js/wsg/19-awg-meta.js?v=v2.9.2"></script>
+  <script src="js/wsg/20-analyzer.js?v=v2.9.2"></script>
 </body>
 </html>
