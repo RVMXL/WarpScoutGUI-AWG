@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # WARPScoutGUI — детерминированная сборка release-zip из pkg/.
 # Формат идентичен релизу 2.4.6: ровно 9 записей (README, бинарь GUI,
-# resources.neu, bin/warpscout[.exe], licenses/ + 4 лицензии), порядок
+# resources.neu, bin/warpscout[.exe], licenses/ + 5 лицензий), порядок
 # записей как в релизе, таймстампы 1980-01-01, unix-режимы
 # (755 — бинари, 664 — данные, 775 — каталог licenses/), deflate.
 # Использование: python3 tools/build-zips.py [имя_пакета ...]
 import json, os, re, sys, zipfile
 
-VER = "2.8.5"
+VER = "2.9.0"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG = os.path.join(ROOT, "pkg")
 OUT = os.path.join(os.path.dirname(ROOT), "download")
@@ -28,7 +28,7 @@ with open(os.path.join(ROOT, "tools", "deps.json"), encoding="utf-8") as _f:
 
 DT = (1980, 1, 1, 0, 0, 0)
 # порядок записей как в релизе 2.4.6
-LIC_ORDER = ["qrcode", "AWG", "warpscout", "neutralino"]
+LIC_ORDER = ["qrcode", "AWG", "warpscout", "neutralino", "wargen"]
 
 def zi(name, mode, is_dir=False):
     z = zipfile.ZipInfo(name, date_time=DT)

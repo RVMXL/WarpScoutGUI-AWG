@@ -147,6 +147,7 @@
     S.cfg = nc;
     syncCfgInputsFromState();
     renderConf();
+    try { analyzerAutoRefresh(); } catch (e) {} // v2.9.0: открытый отчёт анализатора пересчитывается после импорта
     persist();
     toast(tF("conf.io.13", { what: applied.join(" · ") }), "ok");
     if (skipped.length) toast(tF("conf.io.14", { what: skipped.join("; ") }), "warn");

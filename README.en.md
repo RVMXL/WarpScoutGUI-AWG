@@ -175,8 +175,10 @@ The account, reports, settings and the engine's web cache are stored **outside**
 
 - WARP account registration via `warpscout` with a live process log and real exit codes
 - AmneziaWG config generation (awg31): endpoint, port, DNS presets (Cloudflare / Quad9 / Google / AdGuard) with a "Use IPv6" toggle (on by default), obfuscation parameters (S1/S2, H1–H4, Jc/Jmin/Jmax)
+- **I1 mask generator** (v2.9.0): a valid QUIC Initial for any SNI (WebCrypto, padding to 1200 B per RFC 9000), 8 real-traffic captures (QUIC warpgen.net/ya.ru/Cloudflare/Google + 2 IPs + Yandex and web.max.ru DNS replies), DNS/STUN/NTP/DTLS packet builders
+- **Config analyzer** (v2.9.0): detects the AWG generation and the I1 disguise, computes overall/stealth/DPI-detectability scores, per-parameter checks (keys, junk, S1–S4, H1–H4, the CPS chain with its 4096 B limit, MTU) and "what to strengthen" hints; helpers — AWG 2.0 H ranges and a HeaderProtectionKey generator
 - Preview of the launch command and of the final `.conf`
-- Import of existing configs with parameter recognition (including both forms of the DNS string)
+- Import of existing configs with parameter recognition (including both forms of the DNS string) and an auto-refresh of the analyzer report
 - Config QR code: single (up to 2953 bytes) or **multi-page** in the AmneziaVPN format (byte-for-byte compatible with their importer, the page order does not matter)
 - Scanning of live WARP endpoints (ping, losses, nodes), tunnel check, SOCKS proxy, A/B comparison, CSV export / an HTML report
 - Local state in localStorage, dark/light theme, RU/EN i18n
@@ -185,9 +187,9 @@ The account, reports, settings and the engine's web cache are stored **outside**
 
 | Path | Purpose |
 |---|---|
-| `desktop-app/resources/` | GUI sources (`index.html`, `js/wsg/*.js` — 16 logic modules (the ARCH-1 split), `css/app.css`, `css/touch.css`, icons) |
+| `desktop-app/resources/` | GUI sources (`index.html`, `js/wsg/*.js` — 20 logic modules (the ARCH-1 split + features 16–20), `css/app.css`, `css/touch.css`, icons) |
 | `desktop-app/neutralino.config.json` | Neutralino configuration (v6.10.0, window, CLI arguments) |
-| `desktop-app/tools/` | Build and supply-chain verification tools: `pack-neu.py` (builds `resources.neu`), `build-zips.py` (deterministic release zips; the README footer is printed from the single version source — audit INFRA-D), `gen-version.py` (version code generation, `--check` is a CI gate), `verify-deps.py` + `fetch-binaries.py` + `deps.json` (SBOM-lite: SHA-256 of all 13 shipped artifacts), `check-i18n.py` (an i18n audit), `unpack-neu.py`, `sync-demo.sh` |
+| `desktop-app/tools/` | Build and supply-chain verification tools: `pack-neu.py` (builds `resources.neu`), `build-zips.py` (deterministic release zips; the README footer is printed from the single version source — audit INFRA-D), `gen-version.py` (version code generation, `--check` is a CI gate), `verify-deps.py` + `fetch-binaries.py` + `deps.json` (SBOM-lite: SHA-256 of all 13 shipped artifacts), `check-i18n.py` (an i18n audit), `sync-i1-data.py` (byte-for-byte sync of the I1 capture data from the upstream WarpGen), `unpack-neu.py`, `sync-demo.sh` |
 | `desktop-app/android/` | A Gradle-free Android project: `AndroidManifest.xml`, `java/`, `res/`, `build-apk.sh` (aapt2 + d8 + apksigner) |
 | `desktop-app/pkg/WARPScoutGUI-<platform>/` | Built packages (binary + `resources.neu` + `bin/warpscout` + `licenses/` + `README.txt`) |
 | `desktop-app/AUDIT-v2.5.0.md`, `docs/RELEASE-2.5.0.md` … `docs/RELEASE-2.8.5.md` (with paired `*.en.md` files) | The first audit report and notes for each release — one language per file: Russian `RELEASE-X.Y.Z.md` + English `RELEASE-X.Y.Z.en.md`, cross-links in the headers; artifact SHA-256 tables live in the release bodies |
@@ -241,6 +243,7 @@ The distributable archives include third-party components; all of them are under
 | **warpscout** (the CLI core, `bin/warpscout`, on all platforms including `libwarpscout.so` in the APK) | [vernette/warpscout](https://github.com/vernette/warpscout) (Go, © Nikita S.) | MIT | `LICENSE-warpscout.txt` |
 | **Neutralino** — the core (`WARPScoutGUI[.exe]`) and the client (`neutralino.js` v6.10.0 inside `resources.neu`) | [neutralinojs/neutralinojs](https://github.com/neutralinojs/neutralinojs) | MIT © Neutralinojs and contributors | `LICENSE-neutralino.txt` (including the licenses of the C++ libraries built into the core: asio, websocketpp, mbedTLS, nlohmann/json, webview, etc.) |
 | **QR Code Generator for JavaScript** (`resources/js/qrcode.js`) | [kazuhikoarase/qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (© 2009 Kazuhiko Arase) | MIT | `LICENSE-qrcode.txt` |
+| **WarpGen-derived code** (`resources/js/wsg/17–20`: the QUIC mask generator, I1 captures, obfuscation checks, the .conf analyzer) | [limeflash/warpgen-amnezia](https://github.com/limeflash/warpgen-amnezia) (© 2026 limeflash); upstream chain: [nellimonix/warp-config-generator-vercel](https://github.com/nellimonix/warp-config-generator-vercel) (the QUIC generator), [hoaxisr/awg-manager](https://github.com/hoaxisr/awg-manager) (the analyzer, CPS accounting) | MIT | `LICENSE-wargen.txt` |
 
 - The **AmneziaWG** protocol inside warpscout is implemented on top of [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) (MIT), which in turn is based on [wireguard-go](https://github.com/WireGuard/wireguard-go) (© Jason A. Donenfeld, MIT).
 - The words "QR Code" are a registered trademark of **DENSO WAVE INCORPORATED**.

@@ -17,6 +17,13 @@ release archive):
     also covers the C++ libraries bundled inside the Neutralino core
   * QR Code Generator for JavaScript
     https://github.com/kazuhikoarase/qrcode-generator  (c) 2009 Kazuhiko Arase
+  * WarpGen-derived code (LICENSE-wargen.txt):
+    https://github.com/limeflash/warpgen-amnezia  (c) 2026 limeflash —
+    QUIC Initial packet generator, real-traffic I1 capture masks, obfuscation
+    checks/helpers and the .conf analyzer (resources/js/wsg/17–20), ported
+    under MIT; WarpGen itself credits hoaxisr/awg-manager (analyzer,
+    CPS accounting) and nellimonix/warp-config-generator-vercel
+    (original QUIC Initial generator)
 
 The AWG protocol support in warpscout is based on amneziawg-go
 (MIT, https://github.com/amnezia-vpn/amneziawg-go), which is in turn

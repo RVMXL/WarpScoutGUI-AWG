@@ -174,8 +174,10 @@ Get-FileHash WARPScoutGUI-2.8.5-win64.zip -Algorithm SHA256
 
 - Регистрация WARP-аккаунтов через `warpscout` с живым логом процесса и реальными кодами выхода
 - Генерация конфига AmneziaWG (awg31): endpoint, порт, DNS-пресеты (Cloudflare / Quad9 / Google / AdGuard) с тумблером «Использовать IPv6» (вкл. по умолчанию), obfuscation-параметры (S1/S2, H1–H4, Jc/Jmin/Jmax)
+- **Генератор I1-масок** (v2.9.0): валидный QUIC Initial под любой SNI (WebCrypto, паддинг до 1200 Б по RFC 9000), 8 захватов реального трафика (QUIC warpgen.net/ya.ru/Cloudflare/Google + 2 IP + DNS-ответы Яндекса и web.max.ru), генерация DNS/STUN/NTP/DTLS-пакетов
+- **Анализатор конфига** (v2.9.0): определяет поколение AWG и мимикрию I1, считает оценки общей/скрытности/заметности для DPI, поимённые проверки (ключи, junk, S1–S4, H1–H4, CPS-цепочка с лимитом 4096 Б, MTU) и подсказки «что усилить»; помощники — H-диапазоны AWG 2.0 и генератор HeaderProtectionKey
 - Предпросмотр команды запуска и итогового `.conf`
-- Импорт существующих конфигов с распознаванием параметров (включая обе формы DNS-строки)
+- Импорт существующих конфигов с распознаванием параметров (включая обе формы DNS-строки) и автообновлением отчёта анализатора
 - QR-код конфига: одиночный (до 2953 байт) или **многостраничный** в формате AmneziaVPN (побайтово совместим с их импортером, порядок страниц не важен)
 - Сканирование живых WARP-эндпоинтов (пинг, потери, узлы), проверка туннеля, SOCKS-прокси, сравнение A/B, экспорт CSV / HTML-отчёт
 - Локальное состояние в localStorage, тёмная/светлая тема, RU/EN i18n
@@ -184,9 +186,9 @@ Get-FileHash WARPScoutGUI-2.8.5-win64.zip -Algorithm SHA256
 
 | Путь | Назначение |
 |---|---|
-| `desktop-app/resources/` | Исходники GUI (`index.html`, `js/wsg/*.js` — 16 модулей логики (нарезка ARCH-1), `css/app.css`, `css/touch.css`, иконки) |
+| `desktop-app/resources/` | Исходники GUI (`index.html`, `js/wsg/*.js` — 20 модулей логики (нарезка ARCH-1 + фичи 16–20), `css/app.css`, `css/touch.css`, иконки) |
 | `desktop-app/neutralino.config.json` | Конфигурация Neutralino (v6.10.0, окно, CLI-аргументы) |
-| `desktop-app/tools/` | Инструменты сборки и верификации цепочки поставки: `pack-neu.py` (сборка `resources.neu`), `build-zips.py` (детерминированные release-zip; футер README печатается из единого источника версии — аудит INFRA-D), `gen-version.py` (кодогенерация версии, `--check` — гейт CI), `verify-deps.py` + `fetch-binaries.py` + `deps.json` (SBOM-lite: SHA-256 всех 13 поставляемых артефактов), `check-i18n.py` (аудит i18n), `unpack-neu.py`, `sync-demo.sh` |
+| `desktop-app/tools/` | Инструменты сборки и верификации цепочки поставки: `pack-neu.py` (сборка `resources.neu`), `build-zips.py` (детерминированные release-zip; футер README печатается из единого источника версии — аудит INFRA-D), `gen-version.py` (кодогенерация версии, `--check` — гейт CI), `verify-deps.py` + `fetch-binaries.py` + `deps.json` (SBOM-lite: SHA-256 всех 13 поставляемых артефактов), `check-i18n.py` (аудит i18n), `sync-i1-data.py` (синхронизация данных I1-захватов байт-в-байт из апстрима WarpGen), `unpack-neu.py`, `sync-demo.sh` |
 | `desktop-app/android/` | Android-проект без Gradle: `AndroidManifest.xml`, `java/`, `res/`, `build-apk.sh` (aapt2 + d8 + apksigner) |
 | `desktop-app/pkg/WARPScoutGUI-<платформа>/` | Собранные пакеты (бинарь + `resources.neu` + `bin/warpscout` + `licenses/` + `README.txt`) |
 | `docs/` | Скриншоты интерфейса, примечания к каждому релизу — один язык на файл: русский `RELEASE-X.Y.Z.md` + английский `RELEASE-X.Y.Z.en.md`, перекрёстные ссылки в шапках |
@@ -239,6 +241,7 @@ node --test desktop-app/tests/*.test.js
 | **warpscout** (CLI-ядро, `bin/warpscout`, на всех платформах включая `libwarpscout.so` в APK) | [vernette/warpscout](https://github.com/vernette/warpscout) (Go, © Nikita S.) | MIT | `LICENSE-warpscout.txt` |
 | **Neutralino** — ядро (`WARPScoutGUI[.exe]`) и клиент (`neutralino.js` v6.10.0 внутри `resources.neu`) | [neutralinojs/neutralinojs](https://github.com/neutralinojs/neutralinojs) | MIT © Neutralinojs and contributors | `LICENSE-neutralino.txt` (включая лицензии встроенных в ядро C++-библиотек: asio, websocketpp, mbedTLS, nlohmann/json, webview и др.) |
 | **QR Code Generator for JavaScript** (`resources/js/qrcode.js`) | [kazuhikoarase/qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (© 2009 Kazuhiko Arase) | MIT | `LICENSE-qrcode.txt` |
+| **WarpGen-производный код** (`resources/js/wsg/17–20`: генератор QUIC-масок, захваты I1, проверки обфускации, анализатор .conf) | [limeflash/warpgen-amnezia](https://github.com/limeflash/warpgen-amnezia) (© 2026 limeflash); апстрим-цепочка: [nellimonix/warp-config-generator-vercel](https://github.com/nellimonix/warp-config-generator-vercel) (QUIC-генератор), [hoaxisr/awg-manager](https://github.com/hoaxisr/awg-manager) (анализатор, CPS-учёт) | MIT | `LICENSE-wargen.txt` |
 
 - Протокол **AmneziaWG** внутри warpscout реализован на базе [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) (MIT), который в свою очередь основан на [wireguard-go](https://github.com/WireGuard/wireguard-go) (© Jason A. Donenfeld, MIT).
 - Слово «QR Code» — зарегистрированный товарный знак **DENSO WAVE INCORPORATED**.

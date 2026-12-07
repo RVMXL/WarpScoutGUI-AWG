@@ -1,5 +1,5 @@
 ════════════════════════════════════════════════════════════
- WARPSCOUT GUI v2.8.5 — LINUX (ARM64 / AArch64)
+ WARPSCOUT GUI v2.9.0 — LINUX (ARM64 / AArch64)
  Графическая оболочка для warpscout v0.18.0 (github.com/vernette/warpscout)
 ════════════════════════════════════════════════════════════
 
@@ -144,4 +144,4 @@
  - О найденных проблемах сообщайте в Issues:
    github.com/RVMXL/WarpScoutGUI-AWG/issues
 
- WARPSCOUT GUI v2.8.5 · warpscout v0.18.0
+ WARPSCOUT GUI v2.9.0 · warpscout v0.18.0
