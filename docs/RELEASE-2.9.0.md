@@ -1,6 +1,6 @@
 # WarpScoutGUI 2.9.0 — генератор I1-масок + анализатор конфига
 
-English: [RELEASE-2.9.0.en.md](RELEASE-2.9.0.en.md) | Русский
+[English](RELEASE-2.9.0.en.md) | Русский
 
 WarpScoutGUI 2.9.0 — два крупных блока на вкладке «Конфиг», портированные из
 проекта [limeflash/warpgen-amnezia](https://github.com/limeflash/warpgen-amnezia)
