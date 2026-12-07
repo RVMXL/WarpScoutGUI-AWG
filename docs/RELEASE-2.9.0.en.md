@@ -67,4 +67,3 @@ are fully compatible with 2.8.5 and earlier.
 - **Compatibility**: no data-format changes — the scan command, reports,
   configs, the account, history and backups are untouched; the generator panel
   and the analyzer card are new DOM nodes (no new localStorage keys).
-- **Release status**: a full release (prerelease=false, make_latest=true).
