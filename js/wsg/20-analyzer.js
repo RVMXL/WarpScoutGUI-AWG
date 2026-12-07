@@ -254,6 +254,16 @@
         { k: "an.d.s34" }, ok ? 4 : 2, 4);
     }
 
+    // v2.9.1 (Docs): при RandomTrailers рекомендованы одинаковые S1=S2=S3=S4
+    if (awgIfaceStr(iface, "randomtrailers").toLowerCase() === "on"
+        && S1 !== null && S2 !== null && S3 !== null && S4 !== null
+        && new Set([S1, S2, S3, S4]).size > 1) {
+      awgAddCheck(out, CAT_KEYS.pad, "an.t.rt", "info", "—", { k: "an.d.rt.unequal" }, 0, 0);
+    }
+
+    // v2.9.1 (Docs AmneziaWG): HeaderProtectionKey — 32-байтный base64-ключ AWG 3.1
+    const hpKey = awgIfaceStr(iface, "headerprotectionkey");
+
     // магические заголовки
     const hs = [awgParseHValue(awgIfaceStr(iface, "h1")), awgParseHValue(awgIfaceStr(iface, "h2")),
       awgParseHValue(awgIfaceStr(iface, "h3")), awgParseHValue(awgIfaceStr(iface, "h4"))];
@@ -265,6 +275,7 @@
     const display = hasAllH ? hs.map((h) => (h.isRange && h.raw ? h.raw : h.val)).join(" / ") : "";
     let hStatus, hPts, hDetail;
     if (!hasAllH) { hStatus = "warn"; hPts = 0; hDetail = { k: "an.d.h.unset" }; }
+    else if (defaultH && hpKey) { hStatus = "pass"; hPts = 10; hDetail = { k: "an.d.h.hpstd" }; } // v2.9.1: Docs — HP с рекомендованными стандартными H
     else if (defaultH) { hStatus = "fail"; hPts = 0; hDetail = { k: "an.d.h.default" }; }
     else if (!uniqueH) { hStatus = "fail"; hPts = 0; hDetail = { k: "an.d.h.dup" }; }
     else if (haveRanges) { hStatus = "pass"; hPts = 12; hDetail = { k: "an.d.h.ranges" }; }
@@ -274,6 +285,47 @@
       const small = vals.filter((h) => h < 5);
       if (small.length) {
         awgAddCheck(out, CAT_KEYS.heads, "an.t.hsmall", "warn", small.join(", "), { k: "an.d.hsmall" }, 0, 0);
+      }
+    }
+
+    // v2.9.1 (Docs): «диапазоны H1–H4 не должны пересекаться между собой»
+    if (hasAllH) {
+      const ivs = hs.map(awgHInterval);
+      const bad = [];
+      for (let i = 0; i < 4 && bad.length < 4; i++) {
+        if (!ivs[i]) continue;
+        for (let j = i + 1; j < 4; j++) {
+          if (!ivs[j]) continue;
+          if (ivs[i][0] <= ivs[j][1] && ivs[j][0] <= ivs[i][1]) bad.push("H" + (i + 1) + "↔H" + (j + 1));
+        }
+      }
+      if (bad.length) {
+        awgAddCheck(out, CAT_KEYS.heads, "an.t.hoverlap", "fail", bad.join(", "), { k: "an.d.hoverlap" }, 0, 0);
+      }
+    }
+
+    // v2.9.1 (Docs AmneziaWG, 3.1): ключ HP валиден; nonce — первые 12 байт
+    // префикса Sx → заданные S1–S4 должны быть ≥ 12; с HP рекомендованы
+    // стандартные H1–H4=1..4 (ветка defaultH+hpKey выше)
+    if (hpKey) {
+      const hpOk = AWG_B64_KEY_RE.test(hpKey);
+      awgAddCheck(out, CAT_KEYS.heads, "an.t.hp", hpOk ? "pass" : "warn",
+        hpOk ? hpKey.slice(0, 12) + "…" : { k: "an.v.set" },
+        hpOk ? { k: "an.d.hp.ok" } : { k: "an.d.hp.badkey" }, hpOk ? 4 : 1, 4);
+      if (hasAllH && !defaultH) {
+        awgAddCheck(out, CAT_KEYS.heads, "an.t.hpcusth", "info", "—", { k: "an.d.hp.custh" }, 0, 0);
+      }
+      const sVals = [S1, S2, S3, S4];
+      const setS = sVals.filter((v) => v !== null);
+      if (!setS.length) {
+        awgAddCheck(out, CAT_KEYS.heads, "an.t.hps", "warn", "—", { k: "an.d.hp.nos" }, 0, 0);
+      } else {
+        const smallS = sVals.filter((v) => v !== null && v < 12);
+        if (smallS.length) {
+          awgAddCheck(out, CAT_KEYS.heads, "an.t.hps", "warn", smallS.join(", "), { k: "an.d.hp.small" }, 0, 0);
+        } else if (setS.length < 4) {
+          awgAddCheck(out, CAT_KEYS.heads, "an.t.hps", "warn", "—", { k: "an.d.hp.part" }, 0, 0);
+        }
       }
     }
 
@@ -522,7 +574,7 @@
     buildI1DnsResponse, buildI1Stun, buildI1Ntp, buildI1Dtls,
     I1_CAPTURE_MASKS, I1_DEFAULT_MASKS, I1_PRESETS, i1LibBuild, i1LibFillSelect,
     awgPatternBytes, awgChainSize, awgChainCheck, awgS1S2Conflict, awgRandomHRanges,
-    awgParseHValue, awgMtuCeiling, awgGenHpKey,
+    awgParseHValue, awgHInterval, awgMtuCeiling, awgGenHpKey,
     awgDetectI1ProtocolFromHex, awgParseI1, awgDetectVersion, awgRunChecks,
     awgCalcScores, awgDpiLabel, awgUpgradeHints, awgAnalyzeText, awgAnalyzeCurrent,
     awgRenderReport, renderAnalyzerReport, analyzerRerender, analyzerAutoRefresh, bindI1GenUI,

@@ -338,7 +338,7 @@
         }
       }
       if (IS_MOCK) {
-        S.wsVersion = "0.18.0";
+        S.wsVersion = "0.19.0"; // v2.9.1: демонстрационное ядро комплекта
         ok = true;
       } else if (fileThere) {
         let proc = null;
@@ -405,9 +405,11 @@
      метка в localStorage) приложение читает последний релиз vernette/warpscout через
      GitHub API (CSP: connect-src https://api.github.com — единственный внешний хост,
      запрос read-only HTTPS без данных пользователя) и при более свежей версии
-     показывает строку ⬆ в статус-линии сайдбара; клик — страница релизов GUI,
-     где лежит комплект с новым ядром. Любая ошибка (нет сети, лимит API, таймаут) —
-     молча: подсказка не критична для работы. */
+     показывает строку ⬆ в статус-линии сайдбара; клик — последний релиз warpscout
+     у vernette (v2.9.1: раньше вёл на релизы GUI, что путало — строка говорит
+     именно про ядро; релизы GUI ведёт отдельная строка ⬆ WarpScoutGUI).
+     Любая ошибка (нет сети, лимит API, таймаут) — молча: подсказка не критична
+     для работы. */
   const WS_UPD_URL = "https://api.github.com/repos/vernette/warpscout/releases/latest";
   const WS_UPD_TTL = 12 * 60 * 60 * 1000; // повтор не чаще раза в 12 ч
 
@@ -447,7 +449,9 @@
     }
   }
   function openWsUpd() {
-    const url = "https://github.com/RVMXL/WarpScoutGUI-AWG/releases/latest";
+    // v2.9.1: клик ведёт на последний релиз warpscout (vernette), а не на релизы GUI —
+    // строка говорит именно про ядро; у GUI своя строка ⬆ и свой адрес (openGuiUpd)
+    const url = "https://github.com/vernette/warpscout/releases/latest";
     if (IS_MOCK) { window.open(url, "_blank", "noopener"); return; }
     try { Promise.resolve(os().open(url)).catch(() => {}); } catch (e) {}
   }
