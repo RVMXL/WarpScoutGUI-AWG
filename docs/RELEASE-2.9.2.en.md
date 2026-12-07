@@ -1,6 +1,6 @@
 # WarpScoutGUI 2.9.2 — I1 library in Parameter Search, collapsible generator, unified buttons, config preview
 
-English | Русский: [RELEASE-2.9.2.md](RELEASE-2.9.2.md)
+English | [Русский](RELEASE-2.9.2.md)
 
 WarpScoutGUI 2.9.2 is a release driven by user feedback. The I1 generator is
 now available on the Parameter Search tab as well (the "GUI library" source —
