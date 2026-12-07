@@ -1,6 +1,6 @@
 # WarpScoutGUI 2.9.1 — ссылки обновлений, гард сети для «белых списков», сверка с Docs AmneziaWG
 
-English: [RELEASE-2.9.1.en.md](RELEASE-2.9.1.en.md) | Русский
+[English](RELEASE-2.9.1.en.md) | Русский
 
 WarpScoutGUI 2.9.1 — точечный выпуск по замечаниям пользователя: разделены
 ссылки уведомлений об обновлениях (warpscout → релиз warpscout, GUI → релиз
