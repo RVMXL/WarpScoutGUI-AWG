@@ -4,7 +4,7 @@ English: [RELEASE-2.9.0.en.md](RELEASE-2.9.0.en.md) | Русский
 
 WarpScoutGUI 2.9.0 — два крупных блока на вкладке «Конфиг», портированные из
 проекта [limeflash/warpgen-amnezia](https://github.com/limeflash/warpgen-amnezia)
-(WarpGen, MIT; тот, в свою очередь, опирается наnellimonix/warp-config-generator-vercel
+(WarpGen, MIT; тот, в свою очередь, опирается на nellimonix/warp-config-generator-vercel
 и hoaxisr/awg-manager): **генератор I1-масок** и **анализатор конфига**. Форматы
 данных не менялись: отчёты, конфиги, аккаунт, история, бэкапы — полная
 совместимость с 2.8.5 и более ранними.
