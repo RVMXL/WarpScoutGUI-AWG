@@ -278,13 +278,20 @@
     $("#btnFsStop").addEventListener("click", () => { killProc(S.procIds.fs); });
     $("#btnApplyFound").addEventListener("click", applyFoundCmd);
     // v2.8.5 (warpscout 0.18): источник I1 в find-junk — видимость профиля и поля raw
+    // v2.9.2: добавлен источник «Библиотека GUI» (fjI1LibField) — те же маски, что
+    // у генератора I1 на «Конфиг» (18-i1-library): захваты, валидный QUIC, DNS/STUN/NTP/DTLS
     const fjI1Mode = $("#fjI1Mode");
     if (fjI1Mode) {
       const syncFjI1 = () => {
         const genField = $("#fjGenI1Field");
         if (genField) genField.hidden = fjI1Mode.value !== "gen";
+        const libField = $("#fjI1LibField");
+        if (libField) libField.hidden = fjI1Mode.value !== "lib";
         const rawField = $("#fjI1RawField");
         if (rawField) rawField.hidden = fjI1Mode.value !== "raw";
+        if (fjI1Mode.value === "lib" && typeof i1LibFillSelect === "function") {
+          i1LibFillSelect($("#fjI1LibPreset")); // подписи двуязычные — наполняем при показе
+        }
       };
       fjI1Mode.addEventListener("change", syncFjI1);
       syncFjI1();

@@ -94,10 +94,49 @@
     if (key === "fj") {
       // v2.8.5 (warpscout 0.18): источник I1 — генератор (как раньше), raw-шаблон
       // (-i1, например из mini QUIC Generator) или без I1 (-i1 none)
+      // v2.9.2: четвёртый источник «lib» — библиотека GUI (18-i1-library): захваты
+      // реального трафика, валидный QUIC под SNI, DNS/STUN/NTP/DTLS. Маска строится
+      // на стороне GUI и уходит в find-junk готовым пакетом -i1 (как raw).
       const mode = (($("#fjI1Mode") || {}).value || "gen");
       let i1Args;
       if (mode === "none") {
         i1Args = "-i1 none";
+      } else if (mode === "lib") {
+        const libKey = (($("#fjI1LibPreset") || {}).value || "random_quic");
+        const libDom = String(($("#fjI1LibDomain") || {}).value || "").trim();
+        if (libKey === "none") {
+          i1Args = "-i1 none"; // пресет «Без маскировки» — поиск junk вовсе без I1
+        } else {
+          if (libKey === "custom" && !libDom) {
+            toast(t("i1gen.err.domain"), "err");
+            if ($("#fjI1LibDomain")) $("#fjI1LibDomain").focus();
+            S.running[key] = false;
+            toolsUi(key);
+            return;
+          }
+          if (i1LibNeedsCrypto(libKey) && !quicAvailable()) {
+            toast(t("i1gen.err.crypto"), "err");
+            S.running[key] = false;
+            toolsUi(key);
+            return;
+          }
+          let mask = "";
+          try {
+            mask = await i1LibBuild(libKey, libDom);
+          } catch (e) {
+            toast(tF("i1gen.err", { err: e && e.message ? e.message : String(e) }), "err");
+            S.running[key] = false;
+            toolsUi(key);
+            return;
+          }
+          if (!mask || !isI1RawPacket(mask)) {
+            toast(t("tools.36"), "err");
+            S.running[key] = false;
+            toolsUi(key);
+            return;
+          }
+          i1Args = "-i1 " + argRawI1(mask);
+        }
       } else if (mode === "raw") {
         const raw = normI1Store($("#fjI1Raw").value);
         if (!raw || !isI1RawPacket(raw)) {
