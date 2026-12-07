@@ -596,7 +596,10 @@
           <div class="config-preview">
             <div class="card card--preview">
               <div class="card__head">
-                <h2>Предпросмотр <span class="mono-badge" id="cfgFileName">warp.conf</span></h2>
+                <!-- v2.9.2 (запрос пользователя): имя конфига — кликабельная строка:
+                     клик открывает inline-редактор, правится база до «.conf»
+                     (расширение фиксировано), пустое имя возвращает авто-вариант -->
+                <h2>Предпросмотр <span class="mono-badge mono-badge--confname" id="cfgFileName" role="button" tabindex="0">warp.conf</span></h2>
                 <div class="card__tools">
                   <button class="btn btn--ghost btn--sm" id="btnConfQr" type="button" title="Показать QR-код конфига (импорт камерой в WireGuard / AmneziaVPN)">▣ QR</button>
                   <button class="btn btn--ghost btn--sm" id="btnCopyConf" type="button">⧉ Копировать</button>

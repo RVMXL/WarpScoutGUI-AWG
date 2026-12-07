@@ -534,6 +534,12 @@
     "conf.io.23": { ru: "PublicKey берётся из аккаунта", en: "PublicKey comes from the account" },
     "conf.io.24": { ru: "PresharedKey не поддерживается", en: "PresharedKey is not supported" },
     "conf.io.25": { ru: "I2–I5 отсутствуют в полях GUI", en: "I2–I5 have no fields in the GUI" },
+    /* — conf.rename — */
+    /* — v2.9.2 (запрос пользователя): имя конфига — кликабельная строка — */
+    "conf.rename.01": { ru: "Нажмите, чтобы переименовать конфиг — расширение .conf не редактируется", en: "Click to rename the config — the .conf extension is fixed" },
+    "conf.rename.02": { ru: "Конфиг переименован: {name}", en: "Config renamed: {name}" },
+    "conf.rename.03": { ru: "Имя конфига сброшено на автоматическое", en: "Config name reset to automatic" },
+    "conf.rename.04": { ru: "Имя конфига (расширение .conf фиксировано)", en: "Config name (the .conf extension is fixed)" },
     /* — misc — */
     /* — qr — */
     "misc.10": { ru: "QR-модуль не загружен", en: "QR module not loaded" },

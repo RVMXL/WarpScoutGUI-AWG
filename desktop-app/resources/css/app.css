@@ -380,6 +380,26 @@ textarea { resize: vertical; min-height: 40px; line-height: 1.4; }
 /* v2.6.4: живой индикатор фильтров узлов — компактный, не распирает шапку карточки */
 .badge--filter { max-width: 46%; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: middle; }
 .mono-badge { font-family: var(--mono); font-size: 11px; color: var(--text-dim); background: var(--bg-input); border: 1px solid var(--border-soft); padding: 2px 7px; border-radius: 5px; margin-left: 8px; }
+/* ── v2.9.2 (запрос пользователя): имя конфига над предпросмотром — кликабельная
+   строка. Карандаш — псевдоэлементом (не попадает в textContent, который читают
+   «Сохранить как…»/QR/QC-экспорт как имя файла), при редактировании скрывается. ── */
+.mono-badge--confname { cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s; user-select: none; }
+.mono-badge--confname::before { content: "✎ "; color: var(--text-faint); font-size: 10px; }
+.mono-badge--confname:hover { color: var(--accent-text); border-color: var(--accent-line); background: var(--accent-soft); }
+.mono-badge--confname:hover::before { color: var(--accent-text); }
+.mono-badge--confname:focus-visible { outline: 1px solid var(--accent-line); outline-offset: 1px; }
+.mono-badge--confname.is-editing { cursor: text; }
+.mono-badge--confname.is-editing::before { display: none; }
+/* при редактировании поле и суффикс «.conf» держатся одной строкой
+   (на узких экранах бейдж целиком может перенестись — но не рваться посередине) */
+.mono-badge--confname.is-editing { display: inline-flex; align-items: center; white-space: nowrap; }
+.confname-input {
+  font-family: var(--mono); font-size: 11px; color: var(--text);
+  background: var(--bg-card); border: 1px solid var(--accent-line); border-radius: 4px;
+  padding: 1px 4px; outline: none; min-width: 10ch; max-width: 34ch;
+}
+.confname-input:focus { box-shadow: 0 0 0 1px var(--accent-line); }
+.confname-ext { color: var(--text-faint); margin-left: 1px; }
 
 /* ═══ Scan tab ═══ */
 .scan-grid { display: grid; grid-template-columns: minmax(360px, 480px) minmax(0, 1fr); gap: 18px; align-items: start; height: 100%; }
@@ -507,9 +527,18 @@ textarea { resize: vertical; min-height: 40px; line-height: 1.4; }
 .config-grid { display: grid; grid-template-columns: minmax(380px, 500px) minmax(0, 1fr); gap: 18px; align-items: start; height: 100%; }
 .config-form { display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 40px); overflow-y: auto; padding-right: 6px; }
 .config-preview { min-width: 0; }
-.card--preview { height: calc(100vh - 40px); }
+/* v2.9.2 (запрос пользователя): фиксированная высота «calc(100vh - 40px)» убрана —
+   предпросмотр растёт по содержимому: весь текст конфига виден без внутренней
+   прокрутки; в двухколоночном десктоп-виде правая колонка (config-preview)
+   отдаёт карточке всё свободное место и сама скроллится, только если текст
+   действительно длиннее вьюпорта (см. блок 1081px ниже) */
+.card--preview { height: auto; }
 .conf {
-  flex: 1;
+  /* v2.9.2 (запрос пользователя): flex 1 0 auto вместо flex 1 — база по содержимому
+     (не 0%), shrink 0: pre никогда не сжимается ниже своего текста → внутренней
+     вертикальной прокрутки нет, всё помещение конфига видно целиком; при коротком
+     конфиге grow добирает свободное место карточки, как раньше */
+  flex: 1 0 auto;
   font-family: var(--mono);
   font-size: 12px;
   line-height: 1.6;
@@ -519,7 +548,12 @@ textarea { resize: vertical; min-height: 40px; line-height: 1.4; }
   border-radius: 8px;
   padding: 12px 14px;
   overflow: auto;
-  white-space: pre;
+  /* v2.9.2 (запрос пользователя): длинный I1 переносится на следующую строку,
+     а не уходит за правый край (было white-space: pre — scrollWidth до 18 000 px);
+     overflow-wrap: anywhere рвёт безпробельные base64-цепочки, а raw-форма
+     «<b 0x…>» дополнительно переносится по пробелам между байтами */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   user-select: text;
   min-height: 200px;
 }
@@ -1865,7 +1899,10 @@ html[data-theme="light"] .batch-bar__go { color: #fff6ee; }
   body:not(.touch-ui) .log-wrap .log { flex: 1 1 auto; min-height: 0; max-height: none; }
   body:not(.touch-ui) .config-preview { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
   body:not(.touch-ui) .config-preview > #cardExport { flex: 0 0 auto; }
-  body:not(.touch-ui) .card--preview { height: auto; flex: 1 1 auto; min-height: 280px; }
+  /* v2.9.2 (запрос пользователя): shrink 0 — предпросмотр не сжимается ниже своего
+     текста («полностью помещается по вертикали»); если контент карточек выше
+     вьюпорта, скроллится сама колонка (config-preview), а не текст внутри pre */
+  body:not(.touch-ui) .card--preview { height: auto; flex: 1 0 auto; min-height: 280px; }
 }
 
 /* ── v2.8.2 (вариант 1): «Свои флаги CLI» — mono-поле и строка живой валидации ── */

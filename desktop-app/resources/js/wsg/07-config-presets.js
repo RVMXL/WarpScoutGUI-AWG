@@ -422,12 +422,72 @@
       .replace(/^(#.*)$/gm, '<span class="c-dim">$1</span>');
   }
 
+  /* ── v2.9.2 (запрос пользователя): имя конфига — кликабельная строка ──
+     Бейдж над предпросмотром редактируется inline: править можно ТОЛЬКО базу до
+     «.conf» (расширение фиксировано — отдельным приглушённым суффиксом, в поле не
+     входит). Пустое имя → авто-имя по версии (warp-awg31.conf и т.д.). Имя живёт
+     в S.cfg.confName (санитайзер — sanitizeConfName в 09-state-io) и читается
+     «Сохранить как…»/QR/QC-экспортами из textContent бейджа. Enter/blur —
+     сохранить, Esc — отменить. */
+  const DEF_CONF_BASE = { wg: "warp-wg", awg15: "warp-awg15", awg20: "warp-awg20", awg31: "warp-awg31" };
+
+  function confFileName() {
+    const custom = sanitizeConfName(S.cfg.confName);
+    return (custom || DEF_CONF_BASE[S.cfg.ver] || "warp") + ".conf";
+  }
+
+  let confRenameActive = false; // редактор открыт — renderConf не перетирает бейдж
+
+  function startConfRename() {
+    const el = $("#cfgFileName");
+    if (!el || confRenameActive) return;
+    const base = sanitizeConfName(S.cfg.confName) || DEF_CONF_BASE[S.cfg.ver] || "warp";
+    confRenameActive = true;
+    el.classList.add("is-editing");
+    el.innerHTML =
+      '<input type="text" class="confname-input" spellcheck="false" autocomplete="off" maxlength="120" ' +
+      'aria-label="' + esc(t("conf.rename.04")) + '" value="' + esc(base) + '" />' +
+      '<span class="confname-ext">.conf</span>';
+    const input = el.querySelector("input");
+    input.style.width = Math.min(Math.max(base.length + 2, 10), 34) + "ch";
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); finishConfRename(true); }
+      else if (e.key === "Escape") { e.preventDefault(); finishConfRename(false); }
+      e.stopPropagation(); // хоткеи/сег-кнопки страницы не реагируют на набор
+    });
+    input.addEventListener("blur", () => finishConfRename(true));
+    input.focus();
+    input.select();
+  }
+
+  function finishConfRename(save) {
+    const el = $("#cfgFileName");
+    if (!el || !confRenameActive) return;
+    const input = el.querySelector("input");
+    const raw = input ? input.value : "";
+    confRenameActive = false; // до renderConf: отложенный blur уже не отработает повторно
+    el.classList.remove("is-editing");
+    if (save) {
+      const base = sanitizeConfName(raw);
+      if (base !== String(S.cfg.confName || "")) {
+        S.cfg.confName = base; // пустая строка → обратно авто-имя по версии
+        persist();
+        toast(base ? tF("conf.rename.02", { name: base + ".conf" }) : t("conf.rename.03"), "ok");
+      }
+    }
+    renderConf();
+  }
+
   function renderConf() {
     const conf = buildConf();
     $("#confPreview").innerHTML = hlConf(conf);
     const ver = S.cfg.ver;
-    const names = { wg: "warp-wg.conf", awg15: "warp-awg15.conf", awg20: "warp-awg20.conf", awg31: "warp-awg31.conf" };
-    $("#cfgFileName").textContent = names[ver] || "warp.conf";
+    const nameEl = $("#cfgFileName");
+    if (nameEl && !confRenameActive) {
+      nameEl.textContent = confFileName();
+      nameEl.title = t("conf.rename.01");
+      nameEl.setAttribute("aria-label", t("conf.rename.01"));
+    }
     $("#cfgObfCard").classList.toggle("hidden", ver === "wg");
     $("#cfgAwg31Grid").style.display = ver === "awg31" ? "" : "none";
     $("#cfgVerHint").textContent = t(VER_HINTS[ver]);

@@ -207,6 +207,15 @@
     bindImportConfFile(); // v1.5.0
     $("#btnCopyConf").addEventListener("click", () => { if (confExportReady()) copyText(buildConf(), t("toasts.09")); }); // v2.4.6 (F27)
     $("#btnSaveConf").addEventListener("click", () => saveConf("conf"));
+    // v2.9.2 (запрос пользователя): имя конфига — кликабельная строка (переименование):
+    // клик мышью или Enter/Space с клавиатуры открывает inline-редактор бейджа
+    const cfgNameBadge = document.getElementById("cfgFileName");
+    if (cfgNameBadge) {
+      cfgNameBadge.addEventListener("click", startConfRename);
+      cfgNameBadge.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startConfRename(); }
+      });
+    }
     // v2.7.0: экспорт для сторонних клиентов (Clash / WireSock)
     $("#btnExportClash").addEventListener("click", () => saveConf("clash"));
     $("#btnExportWs").addEventListener("click", () => saveConf("wiresock"));
