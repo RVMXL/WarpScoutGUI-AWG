@@ -6,6 +6,19 @@ All notable changes to WARPScoutGUI-AWG are recorded here; the order is reverse 
 
 Release policy (since 2.5.0): every release contains the artifacts of all supported platforms under a single version number — stating what changed on each platform, or explicitly recording that nothing changed; all 2.5.x releases are published on GitHub with the prerelease status (the "Release policy" block — `docs/RELEASE-2.5.0.md`; extended release notes — `docs/RELEASE-2.5.0.md`, `RELEASE-2.5.8.md`, `RELEASE-2.5.9.md`).
 
+## [2.9.2] — 2026-12-07
+
+A release driven by user feedback: the I1 generator is now on the Parameter Search tab as well (the "GUI library" — the same masks as the generator on Config), the generator button became a collapsible section in the WARP-in-WARP style, regular buttons share one style, the config preview fits fully vertically, a long I1 wraps, the config name is clickable. Extended notes — `docs/RELEASE-2.9.2.en.md`.
+
+- All platforms: **Parameter Search — the "GUI library" I1 source** (next to "Generator (-gen-i1)" and "Raw I1"): the same mask the generator on Config builds (v2.9.0) — real-traffic captures, a valid QUIC Initial for the chosen SNI (12 presets + a custom domain), synthetic DNS/STUN/NTP/DTLS. The mask is built GUI-side and goes to find-junk as a ready `-i1` packet, the core `-gen-i1` generator is not involved (the "No masking" preset → `-i1 none`); QUIC presets check `crypto.subtle` and offer captures/DNS when it is missing.
+- All platforms: **Config: the I1 generator is a collapsible section.** The "🎲 I1 generator" button with its pop-up panel (v2.9.0) is replaced by a `<details>` section in the style of the WARP-in-WARP one on Scan: a compact row "🎲 I1 generator — masks, captures, QUIC/DNS/STUN/NTP/DTLS" right in the obfuscation parameters zone; the contents are unchanged.
+- All platforms: **one style for regular buttons** (btn--ghost/btn--accent): border + fill — gray in the dark theme / beige in the light one; on hover they get lighter/brighter, when pressed and in the enabled state — orange (the old borderless ghost read as a text label).
+- All platforms: **config preview — three improvements:** (1) fits fully vertically — the fixed card height is removed, the pre grows with its content, the column scrolls, not the text; (2) a long I1 wraps to the next line (`white-space: pre-wrap` + `overflow-wrap: anywhere`; the scrollWidth used to reach ~18 000 px); (3) the config name above the preview is a clickable row (✎): the inline editor edits only the base before ".conf" (the extension is fixed), Enter/blur saves, Esc cancels, an empty name → the automatic per-version name; the name lives in cfg.confName (the sanitizeConfName sanitizer strips file metacharacters, caps at 80) and is read by "Save as…"/QR/QC exports; keyboard accessible (Enter/Space).
+- i18n: the tools.39–42, i1gen.summary, conf.rename.01–04 keys (RU/EN); versionCode 20902.
+- Tests: 184, all green; check-i18n OK (234 static texts + 69 attrs); gen-version --check OK.
+- Compatibility: data formats did not change; the config name is the cfg.confName field inside the existing state key, no new localStorage keys.
+- Release status: a full release (prerelease=false) — releases/latest returns 2.9.2.
+
 ## [2.9.1] — 2026-12-07
 
 A targeted patch driven by user feedback: update links are split, the net guard works behind whitelists, obfuscation buttons share one style, the analyzer is checked against the AmneziaWG Docs. Extended notes — `docs/RELEASE-2.9.1.en.md`.
