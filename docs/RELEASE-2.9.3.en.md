@@ -45,15 +45,6 @@ and earlier.
   too: it assigned `el.textContent`, which WIPED the nested span — now only
   the first text node is replaced and the span survives.
 
-- **The pkg READMEs shipped in release zips were actualized**: "warpscout
-  v0.18.0" → "v0.19.0" in all 5 platform READMEs (header, bin/ contents,
-  command line, the "warpscout ready: …" verification step, footer) — stale
-  since the 0.19.0 core bump (v2.9.1); "Release status: 2.8.5" → "2.9.3".
-  gen-version.py now keeps this fresh automatically: the CORE version is
-  taken from the `tools/deps.json` pin (the single source), and the
-  "full release" status line variant comes from `neutralino.config.json`;
-  future bumps no longer require manual README edits.
-
 - **About text**: the outdated "(v0.18.0, MIT)" → "(MIT)" — the live core
   version is now visible in the sidebar and the statusline, not in a static
   paragraph.
@@ -71,18 +62,3 @@ and earlier.
   reports, configs, account, history and backups are untouched; no new
   localStorage keys (the guard still lives in `wsg.netGuard.v1`), the
   user's target list is not reset (the v2.9.1 migrations are untouched).
-
-## How it happened
-
-User: "the network guard does not work at all — neither on mobile internet
-nor on wired, where there are no whitelists; all targets do not answer, so
-the problem is in the code itself". The diagnosis boiled down to exactly one
-character: `res.stdout` instead of `res.stdOut` — the Neutralino 6.x result
-field is spelled with a capital "O" (`ExecCommandResult.stdOut`), and JS
-objects are case-sensitive. The mock (browser demo) swallowed the bug: the
-mock returns both the legacy `output` and `stdOut`, and the tests exercised
-pure functions only — the through path in the real runtime had no coverage.
-The second report ("the gray text at the bottom left says warpscout 0.18.0
-although 0.19.0 is installed") is the same class: the string was hardcoded
-in the markup and was never updated — neither on the core bump nor after a
-successful `warpscout version` check.
