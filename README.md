@@ -131,16 +131,16 @@ Arch:           sudo pacman -S webkit2gtk-4.1
 
 ### Проверка целостности
 
-SHA-256 артефактов релиза v2.9.2 (собрано CI для тега v2.9.2):
+SHA-256 артефактов релиза v2.9.3 (собрано CI для тега v2.9.3):
 
 | Файл | SHA-256 |
 |---|---|
-| `WARPScoutGUI-2.9.3-win64.zip` | `dc307e7867036ea30a62d3cb37527c1f44d4defa7759c28e09030a59a3547fe0` |
-| `WARPScoutGUI-2.9.3-linux64.zip` | `f1ac90ac34e003af0686e3c0f2a501371b9f98eb020bff3e203111810a4db0e8` |
-| `WARPScoutGUI-2.9.3-linux-arm64.zip` | `6d92422314fc6e78e05d361de2f9f2fac7dab7e8477c257a18398ff34549ac25` |
-| `WARPScoutGUI-2.9.3-mac-arm64.zip` | `c9e53e2a5a1e2aa518791eed47b2dab5722babd2d12891796547d2abe3d3c7e5` |
-| `WARPScoutGUI-2.9.3-mac-x64.zip` | `85fc8488fff8bb47f2e4a9fdd671067da2849e420e79eeed7504935e0169733f` |
-| `WARPScoutGUI-2.9.3-android-arm64.apk` | `be4f8b132c0c9c786a4b031968b465d2cdda3d010d8e2392974da997a72738bb` |
+| `WARPScoutGUI-2.9.3-win64.zip` | `8b205ca3662d7872a891b5d5222a8a52d88de5c70802367b1accafe957aa6c50` |
+| `WARPScoutGUI-2.9.3-linux64.zip` | `6316be9e0a25cdad8c048cb1d3c314f26f16184bf98cb412d0945770268b3d31` |
+| `WARPScoutGUI-2.9.3-linux-arm64.zip` | `95fceeb2aed0fc9d3addedbea4028ce47b52c838fc40972dd32b11d94f6d9faf` |
+| `WARPScoutGUI-2.9.3-mac-arm64.zip` | `298b8e55679046cf8ae342850cffe0a7fa7b2bebbdf49c3e1bbd504d48b4c84e` |
+| `WARPScoutGUI-2.9.3-mac-x64.zip` | `9f49c7d418b0b4253e2cb46f69c2f47d2ef8545a73f44e5d479c03bf9cd2b695` |
+| `WARPScoutGUI-2.9.3-android-arm64.apk` | `b6ae7e16b57052ff0f41fe80f2409bda1c7c9aad834eec630f589bec42fafd27` |
 
 Проверка после скачивания:
 
