@@ -18,7 +18,7 @@
 
 Готовые сборки — в разделе **[Releases](https://github.com/RVMXL/WarpScoutGUI-AWG/releases)**.
 
-Текущая версия: **v2.9.2** — [releases/tag/v2.9.2](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.2), единый выпуск для шести целевых платформ (полноценный релиз: «⬆ WarpScoutGUI» предложит его пользователям 2.9.0/2.9.1).
+Текущая версия: **v2.9.3** — [releases/tag/v2.9.3](https://github.com/RVMXL/WARPScoutGUI-AWG/releases/tag/v2.9.3), единый выпуск для шести целевых платформ (полноценный релиз: «⬆ WarpScoutGUI» предложит его пользователям 2.9.0–2.9.2; починен гард сети — v2.8.5 читал несуществующее поле stdout вместо stdOut и всегда докладывал «все цели не отвечают»).
 
 Ключевые свойства текущей сборки:
 
@@ -33,14 +33,14 @@
 
 | Артефакт | Платформа | Размер |
 |---|---|---|
-| `WARPScoutGUI-2.9.2-win64` | Windows 10/11 (x86_64) | 6,4 МБ |
-| `WARPScoutGUI-2.9.2-linux64` | Linux (x86_64) | 5,0 МБ |
-| `WARPScoutGUI-2.9.2-linux-arm64` | Linux (ARM64 / aarch64) | 4,5 МБ |
-| `WARPScoutGUI-2.9.2-mac-arm64` | macOS Apple Silicon (M1–M4) | 5,8 МБ |
-| `WARPScoutGUI-2.9.2-mac-x64` | macOS Intel | 6,2 МБ |
-| `WARPScoutGUI-2.9.2-android-arm64.apk` | Android 7.0+ (ARM64) | 5,1 МБ |
+| `WARPScoutGUI-2.9.3-win64` | Windows 10/11 (x86_64) | 6,4 МБ |
+| `WARPScoutGUI-2.9.3-linux64` | Linux (x86_64) | 5,0 МБ |
+| `WARPScoutGUI-2.9.3-linux-arm64` | Linux (ARM64 / aarch64) | 4,5 МБ |
+| `WARPScoutGUI-2.9.3-mac-arm64` | macOS Apple Silicon (M1–M4) | 5,8 МБ |
+| `WARPScoutGUI-2.9.3-mac-x64` | macOS Intel | 6,2 МБ |
+| `WARPScoutGUI-2.9.3-android-arm64.apk` | Android 7.0+ (ARM64) | 5,1 МБ |
 
-Контрольные суммы SHA-256 всех артефактов — в [примечаниях к релизу](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.2) и в разделе [«Проверка целостности»](#проверка-целостности) ниже.
+Контрольные суммы SHA-256 всех артефактов — в [примечаниях к релизу](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.3) и в разделе [«Проверка целостности»](#проверка-целостности) ниже.
 
 **Состав desktop-архива** (одинаков на всех платформах, 9 записей):
 
@@ -56,7 +56,7 @@ licenses/               — лицензии всех компонентов (4 
 
 ### Windows (x64)
 
-1. Скачайте `WARPScoutGUI-2.9.2-win64.zip` из [релиза](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.2).
+1. Скачайте `WARPScoutGUI-2.9.3-win64.zip` из [релиза](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.3).
 2. Распакуйте папку целиком в любое место (например, `D:\WARPScoutGUI`). Внутри должна остаться структура `WARPScoutGUI.exe`, `resources.neu`, `bin\`, `licenses\` — не разъединяйте их.
 3. Запустите `WARPScoutGUI.exe` — установка не требуется.
 4. Если SmartScreen предупреждает (приложение не подписано сертификатом Microsoft): «Подробнее» → «Выполнить в любом случае».
@@ -107,7 +107,7 @@ Arch:           sudo pacman -S webkit2gtk-4.1
 
 ### Android (ARM64)
 
-1. Скачайте `WARPScoutGUI-2.9.2-android-arm64.apk` из [релиза v2.9.2](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.2).
+1. Скачайте `WARPScoutGUI-2.9.3-android-arm64.apk` из [релиза v2.9.3](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.3).
 2. Откройте файл на устройстве и разрешите установку из неизвестных источников для приложения, которым открываете (Chrome/Файлы) — стандартный запрос Android для APK вне Play Market.
 3. Установите APK и запустите приложение **WARPScoutGUI**.
 
@@ -135,20 +135,20 @@ SHA-256 артефактов релиза v2.9.2 (собрано CI для те�
 
 | Файл | SHA-256 |
 |---|---|
-| `WARPScoutGUI-2.9.2-win64.zip` | `dc307e7867036ea30a62d3cb37527c1f44d4defa7759c28e09030a59a3547fe0` |
-| `WARPScoutGUI-2.9.2-linux64.zip` | `f1ac90ac34e003af0686e3c0f2a501371b9f98eb020bff3e203111810a4db0e8` |
-| `WARPScoutGUI-2.9.2-linux-arm64.zip` | `6d92422314fc6e78e05d361de2f9f2fac7dab7e8477c257a18398ff34549ac25` |
-| `WARPScoutGUI-2.9.2-mac-arm64.zip` | `c9e53e2a5a1e2aa518791eed47b2dab5722babd2d12891796547d2abe3d3c7e5` |
-| `WARPScoutGUI-2.9.2-mac-x64.zip` | `85fc8488fff8bb47f2e4a9fdd671067da2849e420e79eeed7504935e0169733f` |
-| `WARPScoutGUI-2.9.2-android-arm64.apk` | `be4f8b132c0c9c786a4b031968b465d2cdda3d010d8e2392974da997a72738bb` |
+| `WARPScoutGUI-2.9.3-win64.zip` | `dc307e7867036ea30a62d3cb37527c1f44d4defa7759c28e09030a59a3547fe0` |
+| `WARPScoutGUI-2.9.3-linux64.zip` | `f1ac90ac34e003af0686e3c0f2a501371b9f98eb020bff3e203111810a4db0e8` |
+| `WARPScoutGUI-2.9.3-linux-arm64.zip` | `6d92422314fc6e78e05d361de2f9f2fac7dab7e8477c257a18398ff34549ac25` |
+| `WARPScoutGUI-2.9.3-mac-arm64.zip` | `c9e53e2a5a1e2aa518791eed47b2dab5722babd2d12891796547d2abe3d3c7e5` |
+| `WARPScoutGUI-2.9.3-mac-x64.zip` | `85fc8488fff8bb47f2e4a9fdd671067da2849e420e79eeed7504935e0169733f` |
+| `WARPScoutGUI-2.9.3-android-arm64.apk` | `be4f8b132c0c9c786a4b031968b465d2cdda3d010d8e2392974da997a72738bb` |
 
 Проверка после скачивания:
 
 ```bash
 # Linux / macOS
-shasum -a 256 WARPScoutGUI-2.9.2-*.zip
+shasum -a 256 WARPScoutGUI-2.9.3-*.zip
 # Windows (PowerShell)
-Get-FileHash WARPScoutGUI-2.9.2-win64.zip -Algorithm SHA256
+Get-FileHash WARPScoutGUI-2.9.3-win64.zip -Algorithm SHA256
 ```
 
 **Подпись APK.** Android-сборка подписана фиксированным ключом — обновления устанавливаются поверх установленной версии без потери данных. Отпечаток сертификата (SHA-256) для проверки:
@@ -177,7 +177,7 @@ Get-FileHash WARPScoutGUI-2.9.2-win64.zip -Algorithm SHA256
 - **Генератор I1-масок** (v2.9.0): валидный QUIC Initial под любой SNI (WebCrypto, паддинг до 1200 Б по RFC 9000), 8 захватов реального трафика (QUIC warpgen.net/ya.ru/Cloudflare/Google + 2 IP + DNS-ответы Яндекса и web.max.ru), генерация DNS/STUN/NTP/DTLS-пакетов; с v2.9.2 — раскрывающийся раздел прямо в параметрах обфускации, а те же маски доступны и во вкладке «Поиск параметров» (источник «Библиотека GUI» для find-junk)
 - **Анализатор конфига** (v2.9.0, сверка с Docs AmneziaWG в v2.9.1): определяет поколение AWG и мимикрию I1, считает оценки общей/скрытности/заметности для DPI, поимённые проверки (ключи, junk, S1–S4, H1–H4 и их пересечения, CPS-цепочка с лимитом 4096 Б, MTU) и подсказки «что усилить»; помощники — H-диапазоны AWG 2.0 и генератор HeaderProtectionKey
 - **Предпросмотр конфига** (v2.9.2): целиком помещается по вертикали без внутренней прокрутки, длинная строка I1 переносится на следующую строку (не уходит за край), имя конфига над предпросмотром кликабельно — inline-переименование с фиксированным расширением `.conf`
-- **Гард сети** (v2.8.5; v2 — в 2.9.1): при пустом скане отличает «диапазон пуст» от «сеть недоступна» и «фильтрации по белым спискам» (TCP-чек редактируемого списка целей)
+- **Гард сети** (v2.8.5; v2 — в 2.9.1; в 2.9.3 починен сквозной баг вывода — читалось несуществующее поле `stdout` вместо `stdOut`, из-за чего гард всегда докладывал «все цели не отвечают» на любой сети): при пустом скане отличает «диапазон пуст» от «сеть недоступна» и «фильтрации по белым спискам» (TCP-чек редактируемого списка целей)
 - Предпросмотр команды запуска и итогового `.conf`
 - Импорт существующих конфигов с распознаванием параметров (включая обе формы DNS-строки) и автообновлением отчёта анализатора
 - QR-код конфига: одиночный (до 2953 байт) или **многостраничный** в формате AmneziaVPN (побайтово совместим с их импортером, порядок страниц не важен)

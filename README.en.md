@@ -18,7 +18,7 @@ A desktop and mobile application (Neutralino.js / WebView) around the `warpscout
 
 Ready-made builds are in the **[Releases](https://github.com/RVMXL/WarpScoutGUI-AWG/releases)** section.
 
-Current version: **v2.9.2** — [releases/tag/v2.9.2](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.2), a single release for the six target platforms, built and published by CI on a tag push. This is a full release — the "⬆ WarpScoutGUI" banner in the app will offer v2.9.2 to users of 2.9.0/2.9.1.
+Current version: **v2.9.3** — [releases/tag/v2.9.3](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.3), a single release for the six target platforms, built and published by CI on a tag push. This is a full release — the "⬆ WarpScoutGUI" banner in the app will offer v2.9.3 to users of 2.9.0–2.9.2 (the network guard is fixed: since 2.8.5 it read a non-existent stdout field instead of stdOut and always reported "all targets do not answer").
 
 Key properties of the current build:
 
@@ -34,14 +34,14 @@ Version-by-version change history — in [`CHANGELOG.md`](CHANGELOG.en.md) and t
 
 | Artifact | Platform | Size |
 |---|---|---|
-| `WARPScoutGUI-2.9.2-win64` | Windows 10/11 (x86_64) | 6.4 MB |
-| `WARPScoutGUI-2.9.2-linux64` | Linux (x86_64) | 5.0 MB |
-| `WARPScoutGUI-2.9.2-linux-arm64` | Linux (ARM64 / aarch64) | 4.5 MB |
-| `WARPScoutGUI-2.9.2-mac-arm64` | macOS Apple Silicon (M1–M4) | 5.8 MB |
-| `WARPScoutGUI-2.9.2-mac-x64` | macOS Intel | 6.2 MB |
-| `WARPScoutGUI-2.9.2-android-arm64.apk` | Android 7.0+ (ARM64) | 5.1 MB |
+| `WARPScoutGUI-2.9.3-win64` | Windows 10/11 (x86_64) | 6.4 MB |
+| `WARPScoutGUI-2.9.3-linux64` | Linux (x86_64) | 5.0 MB |
+| `WARPScoutGUI-2.9.3-linux-arm64` | Linux (ARM64 / aarch64) | 4.5 MB |
+| `WARPScoutGUI-2.9.3-mac-arm64` | macOS Apple Silicon (M1–M4) | 5.8 MB |
+| `WARPScoutGUI-2.9.3-mac-x64` | macOS Intel | 6.2 MB |
+| `WARPScoutGUI-2.9.3-android-arm64.apk` | Android 7.0+ (ARM64) | 5.1 MB |
 
-SHA-256 checksums of all artifacts are in the [release notes](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.2) and in the [Integrity check](#integrity-check) section below.
+SHA-256 checksums of all artifacts are in the [release notes](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.3) and in the [Integrity check](#integrity-check) section below.
 
 **Contents of the desktop archive** (identical on all platforms, 9 entries):
 
@@ -57,7 +57,7 @@ licenses/               — licenses of all components (4 files)
 
 ### Windows (x64)
 
-1. Download `WARPScoutGUI-2.9.2-win64.zip` from the [release](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.2).
+1. Download `WARPScoutGUI-2.9.3-win64.zip` from the [release](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.3).
 2. Unpack the folder as a whole to any location (for example, `D:\WARPScoutGUI`). The structure inside must stay intact: `WARPScoutGUI.exe`, `resources.neu`, `bin\`, `licenses\` — do not separate them.
 3. Run `WARPScoutGUI.exe` — no installation required.
 4. If SmartScreen warns (the app is not signed with a Microsoft certificate): "More info" → "Run anyway".
@@ -108,7 +108,7 @@ Requirements: macOS 11 Big Sur or newer. No extra dependencies — the interface
 
 ### Android (ARM64)
 
-1. Download `WARPScoutGUI-2.9.2-android-arm64.apk` from [release v2.9.2](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.2).
+1. Download `WARPScoutGUI-2.9.3-android-arm64.apk` from [release v2.9.3](https://github.com/RVMXL/WarpScoutGUI-AWG/releases/tag/v2.9.3).
 2. Open the file on the device and allow installation from unknown sources for the app you open it with (Chrome/Files) — the standard Android request for an APK outside Play Market.
 3. Install the APK and launch the **WARPScoutGUI** app.
 
@@ -136,20 +136,20 @@ SHA-256 of the v2.9.2 release artifacts (assembled by CI for the v2.9.2 tag):
 
 | File | SHA-256 |
 |---|---|
-| `WARPScoutGUI-2.9.2-win64.zip` | `dc307e7867036ea30a62d3cb37527c1f44d4defa7759c28e09030a59a3547fe0` |
-| `WARPScoutGUI-2.9.2-linux64.zip` | `f1ac90ac34e003af0686e3c0f2a501371b9f98eb020bff3e203111810a4db0e8` |
-| `WARPScoutGUI-2.9.2-linux-arm64.zip` | `6d92422314fc6e78e05d361de2f9f2fac7dab7e8477c257a18398ff34549ac25` |
-| `WARPScoutGUI-2.9.2-mac-arm64.zip` | `c9e53e2a5a1e2aa518791eed47b2dab5722babd2d12891796547d2abe3d3c7e5` |
-| `WARPScoutGUI-2.9.2-mac-x64.zip` | `85fc8488fff8bb47f2e4a9fdd671067da2849e420e79eeed7504935e0169733f` |
-| `WARPScoutGUI-2.9.2-android-arm64.apk` | `be4f8b132c0c9c786a4b031968b465d2cdda3d010d8e2392974da997a72738bb` |
+| `WARPScoutGUI-2.9.3-win64.zip` | `dc307e7867036ea30a62d3cb37527c1f44d4defa7759c28e09030a59a3547fe0` |
+| `WARPScoutGUI-2.9.3-linux64.zip` | `f1ac90ac34e003af0686e3c0f2a501371b9f98eb020bff3e203111810a4db0e8` |
+| `WARPScoutGUI-2.9.3-linux-arm64.zip` | `6d92422314fc6e78e05d361de2f9f2fac7dab7e8477c257a18398ff34549ac25` |
+| `WARPScoutGUI-2.9.3-mac-arm64.zip` | `c9e53e2a5a1e2aa518791eed47b2dab5722babd2d12891796547d2abe3d3c7e5` |
+| `WARPScoutGUI-2.9.3-mac-x64.zip` | `85fc8488fff8bb47f2e4a9fdd671067da2849e420e79eeed7504935e0169733f` |
+| `WARPScoutGUI-2.9.3-android-arm64.apk` | `be4f8b132c0c9c786a4b031968b465d2cdda3d010d8e2392974da997a72738bb` |
 
 Verification after downloading:
 
 ```bash
 # Linux / macOS
-shasum -a 256 WARPScoutGUI-2.9.2-*.zip
+shasum -a 256 WARPScoutGUI-2.9.3-*.zip
 # Windows (PowerShell)
-Get-FileHash WARPScoutGUI-2.9.2-win64.zip -Algorithm SHA256
+Get-FileHash WARPScoutGUI-2.9.3-win64.zip -Algorithm SHA256
 ```
 
 **APK signature.** The Android build is signed with a fixed key — updates install over the installed version without data loss. The certificate fingerprint (SHA-256) for verification:
@@ -178,7 +178,7 @@ The account, reports, settings and the engine's web cache are stored **outside**
 - **I1 mask generator** (v2.9.0): a valid QUIC Initial for any SNI (WebCrypto, padding to 1200 B per RFC 9000), 8 real-traffic captures (QUIC warpgen.net/ya.ru/Cloudflare/Google + 2 IPs + Yandex and web.max.ru DNS replies), DNS/STUN/NTP/DTLS packet builders; since v2.9.2 — a collapsible section right in the obfuscation parameters, and the same masks are available on the Parameter Search tab too (the "GUI library" source for find-junk)
 - **Config analyzer** (v2.9.0, checked against the AmneziaWG Docs in v2.9.1): detects the AWG generation and the I1 disguise, computes overall/stealth/DPI-detectability scores, per-parameter checks (keys, junk, S1–S4, H1–H4 and their overlaps, the CPS chain with its 4096 B limit, MTU) and "what to strengthen" hints; helpers — AWG 2.0 H ranges and a HeaderProtectionKey generator
 - **Config preview** (v2.9.2): fits fully vertically without inner scrolling, a long I1 line wraps to the next line (never past the edge), the config name above the preview is clickable — inline renaming with a fixed `.conf` extension
-- **Network guard** (v2.8.5; v2 — in 2.9.1): on an empty scan distinguishes "the range is empty" from "no network" and "whitelist filtering" (a TCP check of an editable target list)
+- **Network guard** (v2.8.5; v2 — in 2.9.1; in 2.9.3 an output bug was fixed — the code read a non-existent `stdout` field instead of `stdOut`, so the guard always reported "all targets do not answer" on any network): on an empty scan distinguishes "the range is empty" from "no network" and "whitelist filtering" (a TCP check of an editable target list)
 - Preview of the launch command and of the final `.conf`
 - Import of existing configs with parameter recognition (including both forms of the DNS string) and an auto-refresh of the analyzer report
 - Config QR code: single (up to 2953 bytes) or **multi-page** in the AmneziaVPN format (byte-for-byte compatible with their importer, the page order does not matter)
@@ -194,7 +194,7 @@ The account, reports, settings and the engine's web cache are stored **outside**
 | `desktop-app/tools/` | Build and supply-chain verification tools: `pack-neu.py` (builds `resources.neu`), `build-zips.py` (deterministic release zips; the README footer is printed from the single version source — audit INFRA-D), `gen-version.py` (version code generation, `--check` is a CI gate), `verify-deps.py` + `fetch-binaries.py` + `deps.json` (SBOM-lite: SHA-256 of all 13 shipped artifacts), `check-i18n.py` (an i18n audit), `sync-i1-data.py` (byte-for-byte sync of the I1 capture data from the upstream WarpGen), `unpack-neu.py`, `sync-demo.sh` |
 | `desktop-app/android/` | A Gradle-free Android project: `AndroidManifest.xml`, `java/`, `res/`, `build-apk.sh` (aapt2 + d8 + apksigner) |
 | `desktop-app/pkg/WARPScoutGUI-<platform>/` | Built packages (binary + `resources.neu` + `bin/warpscout` + `licenses/` + `README.txt`) |
-| `desktop-app/AUDIT-v2.5.0.md`, `docs/RELEASE-2.5.0.md` … `docs/RELEASE-2.9.2.md` (with paired `*.en.md` files) | The first audit report and notes for each release — one language per file: Russian `RELEASE-X.Y.Z.md` + English `RELEASE-X.Y.Z.en.md`, cross-links in the headers; artifact SHA-256 tables live in the release bodies |
+| `desktop-app/AUDIT-v2.5.0.md`, `docs/RELEASE-2.5.0.md` … `docs/RELEASE-2.9.3.md` (with paired `*.en.md` files) | The first audit report and notes for each release — one language per file: Russian `RELEASE-X.Y.Z.md` + English `RELEASE-X.Y.Z.en.md`, cross-links in the headers; artifact SHA-256 tables live in the release bodies |
 | `docs/` | Interface screenshots |
 
 ## Building from source

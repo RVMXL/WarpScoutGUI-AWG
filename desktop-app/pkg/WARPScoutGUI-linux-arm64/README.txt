@@ -1,6 +1,6 @@
 ════════════════════════════════════════════════════════════
- WARPSCOUT GUI v2.9.2 — LINUX (ARM64 / AArch64)
- Графическая оболочка для warpscout v0.18.0 (github.com/vernette/warpscout)
+ WARPSCOUT GUI v2.9.3 — LINUX (ARM64 / AArch64)
+ Графическая оболочка для warpscout v0.19.0 (github.com/vernette/warpscout)
 ════════════════════════════════════════════════════════════
 
  ЧТО ЭТО
@@ -11,7 +11,7 @@
  Сборка для 64-битных ARM-систем: Raspberry Pi 5 (64-битная ОС),
  ARM-ноутбуки и серверы, Apple Silicon (Mac M1/M2/M3/M4) под
  виртуальной машиной или эмуляцией с Linux ARM64.
- Статус выпуска: 2.8.5 — полноценный релиз, кроссплатформенный выпуск
+ Статус выпуска: 2.9.3 — полноценный релиз, кроссплатформенный выпуск
  на единой кодовой базе (Windows, Linux x64/arm64, macOS Intel/
  Apple Silicon, Android). Стабильный Windows-релиз:
  WARPScoutGUI-2.4.6-win64.zip. Все исправления аудита v2.4.6
@@ -20,7 +20,7 @@
  СОСТАВ АРХИВА
  WARPScoutGUI            — исполняемый файл GUI (Neutralino, ARM64)
  resources.neu           — ресурсы интерфейса (читаются из папки программы)
- bin/warpscout           — ядро warpscout v0.18.0 (linux_arm64, статический ELF)
+ bin/warpscout           — ядро warpscout v0.19.0 (linux_arm64, статический ELF)
  README.txt              — этот файл
  licenses/               — папка лицензий:
    LICENSE-AWG.txt         — лицензия GUI (AWG)
@@ -94,7 +94,7 @@
  1. Нажмите «🔓 Разрешить запуск (chmod +x)» на вкладке «Аккаунт» —
     приложение само выполнит chmod +x для найденного файла.
  2. Либо вручную: chmod +x bin/warpscout (из папки программы).
- 3. «🔎 Проверить warpscout» должен показать: warpscout готов: 0.18.0.
+ 3. «🔎 Проверить warpscout» должен показать: warpscout готов: 0.19.0.
  4. Дополнительная диагностика в терминале:
       ./bin/warpscout version
     Если файл на месте и исполняемый, а код -1 повторяется —
@@ -144,4 +144,4 @@
  - О найденных проблемах сообщайте в Issues:
    github.com/RVMXL/WarpScoutGUI-AWG/issues
 
- WARPSCOUT GUI v2.9.2 · warpscout v0.18.0
+ WARPSCOUT GUI v2.9.3 · warpscout v0.19.0

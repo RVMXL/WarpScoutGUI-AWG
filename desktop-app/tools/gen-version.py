@@ -24,6 +24,17 @@ def version():
     with open(os.path.join(ROOT, "neutralino.config.json"), encoding="utf-8") as f:
         return json.load(f)["version"]
 
+def ws_core_version():
+    """v2.9.3: версия ядра warpscout — из пина tools/deps.json (единственный источник;
+    бампится вручную при обновлении ядра). Патчит «warpscout v…»/«warpscout готов: …»
+    в pkg/*/README.txt — раньше там застывал старый номер (0.18.0) после бампа
+    пина 0.19.0 (v2.9.1), и zip-комплект врал о своём ядре."""
+    try:
+        with open(os.path.join(ROOT, "tools", "deps.json"), encoding="utf-8") as f:
+            return str((json.load(f).get("warpscout") or {}).get("version") or "")
+    except Exception:
+        return ""
+
 def version_code(ver):
     """v2.6.2 (аудит INFRA-F): ЕДИНСТВЕННАЯ формула versionCode —
     major*10000 + minor*100 + patch. Раньше здесь жила вторая формула
@@ -71,8 +82,10 @@ def targets(ver):
             r'\?v=\d+v\d+|\?v=v\d+\.\d+\.\d+',
             f'?v={buster}', t)),
         ("resources/index.html", lambda t: sub("index.html (sidebar)",
-            r'WARPSCOUT GUI v\d+\.\d+\.\d+ · warpscout v',
-            f'WARPSCOUT GUI v{ver} · warpscout v', t)),
+            # v2.9.3: warpscout-часть сайдбара — живой span (#sidebarWsVer),
+            # патчится только GUI-версия перед «· <span …>warpscout»
+            r'(WARPSCOUT GUI v)(\d+\.\d+\.\d+)( · <span[^>]*>warpscout)',
+            f'\\g<1>{ver}\\g<3>', t)),
         ("tools/build-zips.py", lambda t: sub("build-zips.py",
             r'VER = "\d+\.\d+\.\d+"',
             f'VER = "{ver}"', t)),
@@ -96,10 +109,19 @@ def pkg_readme_targets(ver):
             def patch(t, rel=rel):
                 t = sub(rel, r'WARPSCOUT GUI v\d+\.\d+\.\d+ — ', f'WARPSCOUT GUI v{ver} — ', t)
                 t = sub(rel, r'Статус выпуска: ПРЕРЕЛИЗ \d+\.\d+\.\d+', f'Статус выпуска: ПРЕРЕЛИЗ {ver}', t, required=False)
-                t = sub(rel, r'СТАТУС ВЕРИФИКАЦИИ \(ПРЕРЕЛИЗ \d+\.\d+\.\d+\)', f'СТАТУС ВЕРИФИКАЦИИ (ПРЕРЕЛИЗ {ver})', t, required=False)
+                # v2.9.3: «полноценный релиз»-вариант статусной строки тоже держим свежим
+                # (застывал «Статус выпуска: 2.8.5» в комплектах 2.9.x)
+                t = sub(rel, r'Статус выпуска: \d+\.\d+\.\d+ — полноценный релиз',
+                        f'Статус выпуска: {ver} — полноценный релиз', t, required=False)
                 # v2.6.2 (аудит INFRA-D): футер (последняя строка) больше не слепая зона
                 t = sub(rel, r' WARPSCOUT GUI v\d+\.\d+\.\d+ · warpscout v',
                         f' WARPSCOUT GUI v{ver} · warpscout v', t, required=False)
+                # v2.9.3: версия ЯДРА warpscout — из пина deps.json (все упоминания
+                # «warpscout vX.Y.Z» в pkg-README относятся к комплектуемому ядру)
+                wsv = ws_core_version()
+                if wsv:
+                    t = sub(rel, r'warpscout v\d+\.\d+\.\d+', f'warpscout v{wsv}', t, required=False)
+                    t = sub(rel, r'warpscout готов: \d+\.\d+\.\d+\.', f'warpscout готов: {wsv}.', t, required=False)
                 return t
             out.append((rel, patch))
     return out

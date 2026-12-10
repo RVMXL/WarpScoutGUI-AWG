@@ -595,11 +595,17 @@
 
   // отладочный хук (безвредно): помогает диагностике через консоль
   /* v2.5.9 (аудит ARCH-2): версия в сайдбаре — из единого источника
-     NL_APPVERSION, а не статичный текст разметки (там осталась 2.5.3). */
+     NL_APPVERSION, а не статичный текст разметки (там осталась 2.5.3).
+     v2.9.3: разметка строки — «WARPSCOUT GUI v… · <span #sidebarWsVer>»,
+     поэтому меняем ТОЛЬКО первый текстовый узел: присвоение el.textContent
+     стёрло бы span (его заполняет renderStatusWs), и версия warpscout
+     никогда не появилась бы. */
   const syncSidebarVer = () => {
     const el = document.querySelector(".sidebar__ver");
-    if (el && window.NL_APPVERSION)
-      el.textContent = el.textContent.replace(/v2\.\d+\.\d+/, "v" + window.NL_APPVERSION);
+    if (!el || !window.NL_APPVERSION) return;
+    const tn = el.firstChild;
+    if (tn && tn.nodeType === 3 && /v\d+\.\d+\.\d+/.test(tn.textContent || ""))
+      tn.textContent = tn.textContent.replace(/v2\.\d+\.\d+/, "v" + window.NL_APPVERSION);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncSidebarVer);
   else syncSidebarVer();
