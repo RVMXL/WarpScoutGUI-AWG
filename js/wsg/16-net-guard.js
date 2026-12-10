@@ -20,7 +20,13 @@
    Windows — powershell -EncodedCommand (TcpClient; base64 UTF-16LE снимает
    все проблемы кавычек/метасимволов), Linux/macOS — bash /dev/tcp.
    Android — не выполняется (нет ни PowerShell, ни гарантированного bash
-   в мосте; там «сеть есть/нет» решает сам warpscout). */
+   в мосте; там «сеть есть/нет» решает сам warpscout).
+   v2.9.3 — ИСПРАВЛЕН сквозной баг v2.8.5/2.9.1: execCommand (Neutralino 6.x)
+   возвращает { pid, stdOut, stdErr, exitCode }, а код читал несуществующее
+   поле «stdout» (и легаси «output» как fallback). В реальном рантайме оба —
+   undefined → out всегда пуст → netGuardParseOutput считал ВСЕ цели упавшими:
+   гард на любой сети (мобильной и проводной) отвечал «ни одна не ответила».
+   Теперь читается stdOut (output — только как легаси-fallback для старых шимов). */
 "use strict";
 
   const NG_KEY = "wsg.netGuard.v1";
@@ -191,7 +197,10 @@
           os().execCommand(netGuardBuildCmd(targets)),
           new Promise((_, rej) => setTimeout(() => rej(new Error("exec timeout")), NG_EXEC_TIMEOUT_MS)),
         ]);
-        out = (res && (res.stdout != null ? res.stdout : res.output)) || "";
+        // v2.9.3 (сквозной багфикс v2.8.5): поле результата Neutralino 6.x —
+        // stdOut (см. neutralino.d.ts: ExecCommandResult), а не «stdout».
+        // «output» остаётся легаси-fallback для шимов старого формата (мок).
+        out = (res && (typeof res.stdOut === "string" ? res.stdOut : res.output)) || "";
       } catch (e) {
         throw new Error("exec: " + (e && e.message ? e.message : "failed"));
       }

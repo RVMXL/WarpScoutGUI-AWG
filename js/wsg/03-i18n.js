@@ -1244,6 +1244,13 @@
     }
     // v2.9.1: версия warpscout в подвале «Ещё» (12-socks-tools-ui) — синхронно с этой строкой
     try { if (typeof updateHomeFootVer === "function") updateHomeFootVer(); } catch (e) {}
+    // v2.9.3: версия warpscout в подвале сайдбара (десктоп) — тоже живая.
+    // Раньше там стоял статичный хардкод «warpscout v0.18.0» из разметки,
+    // который врал после апгрейда ядра (0.19.0) и вообще не обновлялся.
+    try {
+      const sv = $("#sidebarWsVer");
+      if (sv) sv.textContent = S.wsVersion ? "warpscout v" + S.wsVersion : "warpscout";
+    } catch (e) {}
   }
 
   // подсказка в «Настройках» о статусе warpscout (v1.6.0 — с учётом языка;
